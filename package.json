@@ -1,0 +1,13 @@
+{
+  "name": "cybershield-ai",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-build, zero-telemetry defensive cybersecurity toolkit for GitHub Pages.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
