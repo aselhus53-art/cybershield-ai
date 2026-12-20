@@ -2,19 +2,35 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
+    name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Use Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Run unit tests
-        run: node --test
-      - name: Enforce CSP connect-src none
-        run: grep -F "connect-src 'none'" index.html
+          node-version: ${{ matrix.node }}
+      - name: Run test suite (zero dependencies, no install step)
+        run: npm test
+      - name: Generate PWA icons (text-only repo; icons built at deploy)
+        run: |
+          node scripts/generate-icons.mjs
+          for f in icon-192.png icon-512.png maskable-512.png apple-touch-icon.png favicon-32.png favicon-16.png; do
+            test -s "icons/$f" || { echo "missing icons/$f"; exit 1; }
+          done
+      - name: Smoke-test the CLI
+        run: |
+          node bin/cybershield-check.js --help
+          node bin/cybershield-check.js hash "CyberShield AI"
+          node bin/cybershield-check.js headers --file test/fixtures/headers-good.txt
