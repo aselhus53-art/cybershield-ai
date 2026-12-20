@@ -32,7 +32,7 @@ jobs:
       - name: Stage PWA files only
         run: |
           mkdir -p _site/icons _site/.well-known
-          cp index.html manifest.webmanifest sw.js favicon.svg .nojekyll _site/
+          cp index.html app.js pwa.js manifest.webmanifest sw.js favicon.svg .nojekyll _site/
           cp icons/*.png _site/icons/
           cp .well-known/security.txt _site/.well-known/
       - uses: actions/configure-pages@v5
