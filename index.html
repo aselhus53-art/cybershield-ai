@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CyberShield AI is a free, privacy-first defensive cybersecurity toolkit that runs entirely in the browser.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="referrer" content="no-referrer">
+  <title>CyberShield AI — Defensive Security Toolkit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M32 8l20 8v14c0 13-8.4 22.4-20 26C20.4 52.4 12 43 12 30V16l20-8z' fill='%233ee0c4'/%3E%3Cpath d='M32 16l12 4.8V30c0 8-5 13.8-12 16.2C25 43.8 20 38 20 30V20.8L32 16z' fill='%23070b14'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0c1322"></rect>
+          <path d="M32 8l20 8v14c0 13-8.4 22.4-20 26C20.4 52.4 12 43 12 30V16l20-8z" fill="#3ee0c4"></path>
+          <path d="M32 16l12 4.8V30c0 8-5 13.8-12 16.2C25 43.8 20 38 20 30V20.8L32 16z" fill="#070b14"></path>
+        </svg>
+        <div>
+          <h1>CyberShield AI</h1>
+          <p data-i18n="tagline">Local defensive cybersecurity toolkit</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="export-btn" data-i18n="export">Export report</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <nav class="tabs" role="tablist" aria-label="Tools" id="tablist">
+        <button class="tab" role="tab" id="tab-assistant" aria-controls="panel-assistant" aria-selected="true" data-tab="assistant">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6z"/></svg>
+          <span data-i18n="tabAssistant">Assistant</span>
+        </button>
+        <button class="tab" role="tab" id="tab-phishing" aria-controls="panel-phishing" aria-selected="false" data-tab="phishing">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14l4-4m-7 8l-3 3m13-9a5 5 0 11-7-7 5 5 0 017 7z"/></svg>
+          <span data-i18n="tabPhishing">Phishing</span>
+        </button>
+        <button class="tab" role="tab" id="tab-headers" aria-controls="panel-headers" aria-selected="false" data-tab="headers">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span data-i18n="tabHeaders">Headers</span>
+        </button>
+        <button class="tab" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" data-tab="logs">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5"/></svg>
+          <span data-i18n="tabLogs">Logs</span>
+        </button>
+        <button class="tab" role="tab" id="tab-secrets" aria-controls="panel-secrets" aria-selected="false" data-tab="secrets">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+          <span data-i18n="tabSecrets">Secrets</span>
+        </button>
+        <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" data-tab="about">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 8h.01"/></svg>
+          <span data-i18n="tabAbout">About</span>
+        </button>
+      </nav>
+
+      <main id="main">
+        <section class="panel is-active" role="tabpanel" id="panel-assistant" aria-labelledby="tab-assistant">
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="assistantTitle">Defensive AI Assistant</h2>
+              <p data-i18n="assistantLead">Ask about hardening, phishing triage, incident response, and secure coding. Replies are generated locally.</p>
+            </div>
+            <p class="privacy-note" data-i18n="privacyLocal">All analysis runs in this browser. Nothing is uploaded.</p>
+          </div>
+          <div class="chips" id="quick-chips"></div>
+          <div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <form class="composer" id="chat-form">
+            <label class="field" for="chat-input">
+              <span data-i18n="chatLabel">Your defensive question</span>
+              <textarea id="chat-input" dir="auto" rows="3" maxlength="4000" data-i18n-placeholder="chatPlaceholder" placeholder="Example: How do I triage a suspected phishing email?"></textarea>
+            </label>
+            <div class="composer-row">
+              <button type="button" class="btn btn-ghost" id="chat-clear" data-i18n="clearChat">Clear chat</button>
+              <button type="submit" class="btn btn-primary" data-i18n="send">Send</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-phishing" aria-labelledby="tab-phishing" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="phishTitle">Phishing &amp; URL Risk Inspector</h2>
+              <p data-i18n="phishLead">Paste a URL or suspicious email text. The inspector scores homographs, raw IPs, lure language, and spoofing cues.</p>
+            </div>
+          </div>
+          <label class="field" for="phish-input">
+            <span data-i18n="phishLabel">URL or email text</span>
+            <textarea id="phish-input" dir="auto" data-i18n-placeholder="phishPlaceholder" placeholder="https://example.com or paste the email body"></textarea>
+          </label>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" id="phish-run" data-i18n="analyze">Analyze</button>
+            <button type="button" class="btn" id="phish-sample" data-i18n="loadSample">Load sample</button>
+            <button type="button" class="btn btn-ghost" id="phish-clear" data-i18n="clear">Clear</button>
+          </div>
+          <div class="results" id="phish-results" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-headers" aria-labelledby="tab-headers" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="headersTitle">HTTP Security Headers &amp; Config Auditor</h2>
+              <p data-i18n="headersLead">Paste response headers or server config. Get a grade, findings, and hardened Nginx, Apache, and Cloudflare snippets.</p>
+            </div>
+          </div>
+          <label class="field" for="headers-input">
+            <span data-i18n="headersLabel">Headers or server config</span>
+            <textarea id="headers-input" dir="ltr" spellcheck="false" data-i18n-placeholder="headersPlaceholder" placeholder="HTTP/1.1 200 OK&#10;Strict-Transport-Security: max-age=31536000"></textarea>
+          </label>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" id="headers-run" data-i18n="analyze">Analyze</button>
+            <button type="button" class="btn" id="headers-sample" data-i18n="loadSample">Load sample</button>
+            <button type="button" class="btn btn-ghost" id="headers-clear" data-i18n="clear">Clear</button>
+          </div>
+          <div class="results" id="headers-results" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="logsTitle">Log &amp; IOC Triage Analyzer</h2>
+              <p data-i18n="logsLead">Paste web, authentication, or firewall logs. Detect injection, traversal, brute force, and suspicious clients.</p>
+            </div>
+          </div>
+          <label class="field" for="logs-input">
+            <span data-i18n="logsLabel">Log excerpt</span>
+            <textarea id="logs-input" dir="ltr" spellcheck="false" data-i18n-placeholder="logsPlaceholder" placeholder="Paste access.log, auth.log, or firewall lines"></textarea>
+          </label>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" id="logs-run" data-i18n="analyze">Analyze</button>
+            <button type="button" class="btn" id="logs-sample" data-i18n="loadSample">Load sample</button>
+            <button type="button" class="btn btn-ghost" id="logs-clear" data-i18n="clear">Clear</button>
+          </div>
+          <div class="results" id="logs-results" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-secrets" aria-labelledby="tab-secrets" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="secretsTitle">Secret Leak &amp; Password Hygiene Checker</h2>
+              <p data-i18n="secretsLead">Scan pasted code or environment snippets for exposed keys, then evaluate password strength. Offline only.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field" for="secrets-input">
+                <span data-i18n="secretsLabel">Code or env snippet</span>
+                <textarea id="secrets-input" dir="ltr" spellcheck="false" data-i18n-placeholder="secretsPlaceholder" placeholder="Paste a config, .env example, or source snippet"></textarea>
+              </label>
+              <div class="toolbar">
+                <button type="button" class="btn btn-primary" id="secrets-run" data-i18n="scanSecrets">Scan secrets</button>
+                <button type="button" class="btn" id="secrets-sample" data-i18n="loadSample">Load sample</button>
+                <button type="button" class="btn btn-ghost" id="secrets-clear" data-i18n="clear">Clear</button>
+              </div>
+            </div>
+            <div>
+              <label class="field" for="password-input">
+                <span data-i18n="passwordLabel">Password to evaluate</span>
+                <input id="password-input" type="password" dir="ltr" autocomplete="new-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Type a password to score locally">
+              </label>
+              <div class="toolbar">
+                <button type="button" class="btn btn-primary" id="password-run" data-i18n="checkPassword">Check password</button>
+                <button type="button" class="btn" id="password-toggle" data-i18n="showPassword">Show</button>
+              </div>
+              <p class="hint" data-i18n="passwordHint">The password is never stored or sent anywhere.</p>
+            </div>
+          </div>
+          <div class="results" id="secrets-results" aria-live="polite"></div>
+          <div class="results" id="password-results" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="aboutTitle">About CyberShield AI</h2>
+              <p data-i18n="aboutLead">A free, open-source, non-commercial defensive toolkit for education and authorized review.</p>
+            </div>
+          </div>
+          <div class="about-grid">
+            <article class="about-card">
+              <h3 data-i18n="aboutAuthorTitle">Author</h3>
+              <p data-i18n="aboutAuthor">Aseel Al-Rusabi · Gouda, Netherlands</p>
+              <ul>
+                <li><a href="https://github.com/aselhus53-art" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://aselhus53-art.github.io/" rel="noopener noreferrer" data-i18n="portfolio">Portfolio</a></li>
+                <li><a href="https://www.linkedin.com/in/aseel-al-rusabi-93969a1b2" rel="noopener noreferrer">LinkedIn</a></li>
+              </ul>
+            </article>
+            <article class="about-card">
+              <h3 data-i18n="aboutPrivacyTitle">Privacy</h3>
+              <p data-i18n="aboutPrivacy">Every check runs locally. No backend, no API key, no analytics, and no third-party requests are required for analysis.</p>
+            </article>
+            <article class="about-card">
+              <h3 data-i18n="aboutUseTitle">Defensive use</h3>
+              <p data-i18n="aboutUse">Use this app to learn, triage, and harden systems you own or are authorized to review. Offensive requests are refused.</p>
+            </article>
+            <article class="about-card">
+              <h3 data-i18n="aboutLicenseTitle">License</h3>
+              <p data-i18n="aboutLicense">MIT License, 2026 Aseel Al-Rusabi. Free and open source.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p data-i18n="footerCredit">CyberShield AI · MIT · Aseel Al-Rusabi · Gouda, Netherlands</p>
+      <p class="footer-links">
+        <a href="https://github.com/aselhus53-art" rel="noopener noreferrer">GitHub</a>
+        <a href="https://aselhus53-art.github.io/" rel="noopener noreferrer" data-i18n="portfolio">Portfolio</a>
+        <a href="https://www.linkedin.com/in/aseel-al-rusabi-93969a1b2" rel="noopener noreferrer">LinkedIn</a>
+      </p>
+      <p data-i18n="footerPrivacy">Privacy-first: analysis stays on this device.</p>
+    </footer>
+  </div>
+  <noscript>CyberShield AI needs JavaScript for local analysis. / يتطلب CyberShield AI تفعيل JavaScript. / CyberShield AI heeft JavaScript nodig.</noscript>
+  <script src="./app.js"></script>
+</body>
+</html>
