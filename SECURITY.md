@@ -1,46 +1,30 @@
 # Security Policy
 
-CyberShield AI is a client-side defensive toolkit. This policy describes how to report vulnerabilities and how the project handles disclosure. It follows RFC 9116 and NCSC-NL Coordinated Vulnerability Disclosure (CVD) practice. It is not a certification of NIS2, the Dutch Cyberbeveiligingswet (Cbw), or the EU Cyber Resilience Act.
+CyberShield AI is a defensive, local-first toolkit: the web app runs entirely
+in your browser and the CLI runs entirely on your machine. Neither collects
+telemetry.
+
+## Reporting a vulnerability
+
+Please report vulnerabilities privately to:
+**aselhus53@gmail.com**
+(or via GitHub's private vulnerability reporting on this repository).
+
+Please include: affected version/component (PWA or CLI), steps to reproduce,
+and impact. We aim to acknowledge reports within 7 days.
+
+Please do **not** open a public issue for an unpatched vulnerability, and do
+not test against systems you do not own or have permission to test.
 
 ## Supported versions
 
-The `main` branch and the GitHub Pages deployment at [https://aselhus53-art.github.io/cybershield-ai/](https://aselhus53-art.github.io/cybershield-ai/) are the supported surfaces.
+| Version | Supported |
+|---------|-----------|
+| 1.0.x   | ✅        |
 
-## How to report
+## Scope notes
 
-Please use GitHub private vulnerability reporting:
-
-- [Open a security advisory](https://github.com/aselhus53-art/cybershield-ai/security/advisories/new)
-
-A machine-readable contact file is published at:
-
-- [https://aselhus53-art.github.io/cybershield-ai/.well-known/security.txt](https://aselhus53-art.github.io/cybershield-ai/.well-known/security.txt)
-
-Do not include exploit payloads, live credentials, or personal data that is not needed to reproduce the issue.
-
-## What to include
-
-- A short description of the issue and the affected file or UI flow
-- Steps to reproduce on the static site or with `node --test`
-- Impact on confidentiality, integrity, or availability
-- Whether the issue is already public
-
-## Response targets
-
-- Acknowledgement within 7 days
-- Status update within 14 days
-- Coordinated disclosure after a fix is available, or after 90 days if a fix is delayed, unless a shorter window is required to protect users
-
-## Safe harbour
-
-Good-faith research that stays within this policy, avoids privacy harm, and does not disrupt the GitHub Pages site is welcome. Testing that targets other people’s systems, accounts, or data is out of scope.
-
-## Out of scope
-
-- Social engineering of the maintainer
-- Denial-of-service against GitHub or GitHub Pages
-- Reports that only restate the documented heuristic limits of the analyzers
-
-## Preferred languages
-
-English, Dutch, and Arabic.
+- Heuristic scores (phishing, headers, logs) are guidance, not a guarantee;
+  a low score does not prove something is safe.
+- If the secrets scanner finds a real credential in your code, rotate it
+  first — removing it from the file does not un-leak it.

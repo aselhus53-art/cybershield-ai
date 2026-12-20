@@ -1,108 +1,170 @@
-# CyberShield AI
+# CyberShield AI — Defensive Security Toolkit
 
-**Defensive cybersecurity toolkit that runs entirely in the browser.**  
-CyberShield AI is a free, public, open-source, privacy-first web application for security awareness, triage, and hardening. Every analysis stays on the local device. There is no backend, no account, no API key, and no paid service.
+[![npm version](https://img.shields.io/npm/v/cybershield-check.svg)](https://www.npmjs.com/package/cybershield-check)
+[![CI](https://github.com/aselhus53-art/cybershield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/aselhus53-art/cybershield-ai/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 
-**Live app:** [https://aselhus53-art.github.io/cybershield-ai/](https://aselhus53-art.github.io/cybershield-ai/)  
-**CI:** [![CI](https://github.com/aselhus53-art/cybershield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/aselhus53-art/cybershield-ai/actions/workflows/ci.yml)
+**Free, open-source defensive security checks that run entirely on your own
+device.** No account, no uploads, no telemetry, no cookies, no trackers, no
+third-party CDNs.
 
-**Author:** [Aseel Al-Rusabi](https://github.com/aselhus53-art) · Gouda, Netherlands  
-**GitHub:** [https://github.com/aselhus53-art](https://github.com/aselhus53-art)  
-**Portfolio:** [https://aselhus53-art.github.io/](https://aselhus53-art.github.io/)  
-**LinkedIn:** [https://www.linkedin.com/in/aseel-al-rusabi-93969a1b2](https://www.linkedin.com/in/aseel-al-rusabi-93969a1b2)
+- 🌐 **Live demo / installable PWA:** https://aselhus53-art.github.io/cybershield-ai/
+- 📦 **CLI:** `npx cybershield-check --help`
+- 🌍 **Trilingual web UI:** Arabic (RTL), English, Nederlands —
+  [README بالعربية](README.ar.md) · [README in het Nederlands](README.nl.md)
 
----
+## Why
 
-## Why CyberShield AI
+Most "check this suspicious link / header / email" tools ask you to paste
+sensitive data into someone else's server. CyberShield AI does the opposite:
+every analysis runs locally in your browser or terminal, so the phishing
+message, log file or secret you are investigating never leaves your machine.
+It is built for individuals, small teams, students and community
+organisations who need practical defensive guidance — in their own language.
 
-Security teams, students, and developers often need a fast first look at a suspicious URL, a set of HTTP headers, raw email headers, a noisy log snippet, a pasted config, or a `security.txt` file. CyberShield AI provides that first look **offline in the browser**, with clear defensive next steps.
+## Web app (offline PWA)
 
-The assistant is a **local deterministic knowledge engine**. It does not call a remote model. It covers common defensive topics and **refuses offensive requests** (exploits, malware, unauthorized access, attack playbooks), then redirects to protective guidance.
+Open the [live demo](https://aselhus53-art.github.io/cybershield-ai/), then
+install it:
 
-## Features
+- **Chrome/Edge (desktop & Android):** use the *Install app* button in the
+  header, or the install icon in the address bar.
+- **iPhone/iPad (Safari):** Share → *Add to Home Screen*.
+- After the first load it works **100% offline** (service-worker app shell).
 
 | Tool | What it does |
-| --- | --- |
-| **Defensive AI Assistant** | Local Q&A for OWASP Top 10, phishing triage, email authentication, incident response, hardening, SOC alerts, MFA/IAM, RFC 9116, and secure coding. Offensive requests are refused. |
-| **Phishing & URL Risk Inspector** | Scores pasted URLs or email text for punycode/IDN homographs, raw IPs, suspicious TLDs, credential-harvesting language, brand spoofing, obfuscated redirects, and urgency cues. |
-| **HTTP Security Headers Auditor** | Grades HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, and CORS. Diagnostics map to internet.nl and Forum Standaardisatie header practice. |
-| **Email Header Forensics** | Parses `Received`, `Authentication-Results`, `From`, `Return-Path`, `Reply-To`, `DKIM-Signature`, and ARC results. Checks SPF/DKIM/DMARC, alignment, and spoofing mismatches. |
-| **Log & IOC Triage Analyzer** | Scans logs for SQLi, XSS, path traversal, brute-force bursts, and suspicious user-agents. Tags Sigma-lite ATT&CK patterns and exports JSON or Markdown. |
-| **Secret Leak & Password Hygiene** | Offline scan for exposed keys and tokens plus password strength and entropy. |
-| **RFC 9116 security.txt** | Validates or generates a disclosure file, with NCSC-NL CVD guidance. |
-| **Export Assessment Report** | Download the current session as Markdown or JSON. |
+|---|---|
+| Defensive assistant | Local rule-based guidance: hardening, phishing triage, incident response, secure coding, Wi-Fi/router safety |
+| Phishing triage | Deterministic 0–100 risk score with itemised signals and next steps |
+| Security headers | Grades CSP/HSTS/etc. and generates Nginx/Apache/Express fix snippets |
+| Email authentication | SPF/DKIM/DMARC results + From/Return-Path alignment |
+| Log analysis | Event classification with MITRE ATT&CK technique tags |
+| Secrets scanner | Finds exposed API keys/tokens/private keys (masked in output) |
+| Password tools | Strength check + strong password generator |
+| Hash generator | SHA-256/384/512 via WebCrypto |
+| Hardening checklist | Interactive checklist with progress score |
+| Incident playbooks | Step-by-step response for phishing, account compromise, ransomware suspicion |
+| security.txt | RFC 9116 validator and generator |
+| Export | Download your results as JSON or Markdown |
 
-Every analyzer has a 1-click sample preset. **Languages:** Arabic (`ar`, full RTL), English (`en`), and Dutch (`nl`).
+## CLI: `cybershield-check`
 
-## Privacy and zero telemetry
-
-- All parsing, scoring, and assistant replies run in JavaScript on the visitor’s device.
-- The page ships this Content-Security-Policy: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none';`
-- `connect-src 'none'` blocks fetch, XHR, WebSocket, and similar outbound connections.
-- The UI shows **Zero-Telemetry · `connect-src 'none'` · 100% Offline**.
-- GDPR / AVG Article 5 data minimization and Article 25 privacy by design are implemented architecturally: no personal data leaves the browser, the app sets zero cookies, and there are zero third-party CDNs or trackers.
-- Optional UI state (language, tab, non-secret drafts) may be kept in `localStorage` on that device only.
-- Passwords, secret-scan input, raw email headers, and security.txt drafts are **not** written to persistent storage.
-
-This is an architectural privacy design, not a formal GDPR certification.
-
-## Standards alignment
-
-The documentation, badges, and analyzer diagnostics align with European and Dutch practice. The project does **not** claim formal third-party certification.
-
-- **GDPR / AVG:** local processing and minimization, described above and in [ARCHITECTURE.md](./ARCHITECTURE.md)
-- **Forum Standaardisatie (“pas toe of leg uit”) and internet.nl:** HTTP header auditor and SPF/DKIM/DMARC email analyzer reference those open-standards checks; they do not run a live internet.nl scan
-- **NCSC-NL CVD and RFC 9116:** [SECURITY.md](./SECURITY.md), [`.well-known/security.txt`](./.well-known/security.txt), and the security.txt tool
-- **NIS2 / Dutch Cyberbeveiligingswet:** disclosure-channel and hardening guidance for operators
-- **EU Cyber Resilience Act:** transparent vulnerability disclosure and zero-build reproducible sources
-- **WCAG 2.1 AA / European Accessibility Act:** trilingual keyboard, focus, label, and live-region design
-
-## Architecture
-
-Zero-build static site. GitHub Pages can serve the repository root as-is.
-
-```
-/
-├── index.html
-├── styles.css
-├── src/analyzers.js
-├── src/i18n.js
-├── src/app.js
-├── tests/analyzers.test.mjs
-├── .well-known/security.txt
-├── .github/workflows/ci.yml
-├── SECURITY.md
-├── ARCHITECTURE.md
-├── CONTRIBUTING.md
-├── ROADMAP.md
-├── LICENSE
-└── README.md
-```
-
-Relative paths keep the app working under `/cybershield-ai/`. See [ARCHITECTURE.md](./ARCHITECTURE.md) for the threat model and module design.
-
-## Run locally
-
-No install and no build step.
+Zero runtime dependencies, Node.js >= 18. Every command supports `--json`
+and CI-friendly exit codes (`0` ok, `1` findings, `2` usage error).
 
 ```bash
-python3 -m http.server 8080
-node --test
+npx cybershield-check --help
+# or install globally:
+npm install -g cybershield-check
 ```
 
-Open [http://localhost:8080/](http://localhost:8080/). Tests use Node’s built-in runner and need Node.js 18 or newer.
+### Examples (real output)
 
-## GitHub Pages
+Grade a site's security headers (or a saved headers file, offline):
 
-Publish from **`main` / `/` (root)**. `.nojekyll` is included so Pages does not run Jekyll.
+```console
+$ npx cybershield-check headers --file headers.txt
+Security headers for headers.txt
+Score: 0/100  Grade: F
 
-## Defensive-use notice
+  [MISSING      ] content-security-policy (+0) — No Content-Security-Policy header; XSS impact is not contained.
+  [MISSING      ] strict-transport-security (+0) — No HSTS; first visit can be downgraded to HTTP.
+  ...
 
-CyberShield AI is for **defense, education, and authorized assessment of systems you own or are permitted to review**. It does not provide exploits, malware, unauthorized access methods, or attack procedures. Findings are heuristic aids, not a substitute for professional incident response, legal advice, or a full security audit.
+Fix snippets (generic):
+  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  ...
+```
+
+Score a suspicious message (heuristics in English, Arabic and Dutch;
+same input always gives the same score):
+
+```console
+$ npx cybershield-check phishing "URGENT verify your account: http://paypal-secure-login.example.top/login"
+Phishing risk: 100/100 (CRITICAL)
+  [+30] Host ... mentions "paypal" but is not an official paypal domain (paypal.com, paypal.nl).
+  [+25] Urgency/pressure language detected: urgent, verify your account.
+  ...
+Next steps:
+  - Do not click the link or open attachments.
+  ...
+```
+
+Scan a codebase for exposed secrets before you push:
+
+```console
+$ npx cybershield-check secrets ./src
+Found 4 potential secret(s) in 1 scanned file(s):
+  [HIGH] src/config.js:2 AWS access key ID — AKIA…ZZ (20 chars)
+  ...
+  - Treat every found secret as compromised: rotate/revoke it first, ...
+```
+
+Validate or generate a `security.txt` (RFC 9116):
+
+```bash
+npx cybershield-check securitytxt https://example.org
+npx cybershield-check securitytxt generate --contact mailto:security@example.org --languages "en, nl"
+```
+
+More commands:
+
+```bash
+npx cybershield-check password --generate --length 24
+printf '%s' "$MY_PASSWORD" | npx cybershield-check password --check   # never echoed
+npx cybershield-check hash --file release.zip --algo sha512
+npx cybershield-check email --file message-headers.txt
+npx cybershield-check logs --file /var/log/auth.log
+```
+
+Use it in CI, e.g. fail a build when secrets are committed or headers regress:
+
+```yaml
+- run: npx cybershield-check secrets .
+- run: npx cybershield-check headers https://staging.example.org --json
+```
+
+## Privacy architecture
+
+- **Local-first by design:** all analysis code ships with the page/package
+  and runs on your device. The only network request the CLI makes is the one
+  you explicitly ask for (`headers <url>`, `securitytxt <url>`).
+- **No third parties:** no analytics, fonts, CDNs or trackers; a strict
+  Content-Security-Policy allows same-origin resources only.
+- **Mask-safe output:** found secrets are masked, checked passwords are never
+  echoed, and results export only when you click export.
+- **Honest heuristics:** scores explain *why* something was flagged and how
+  to fix it. A low score is guidance, not a guarantee of safety.
+
+Aligned with OWASP guidance, MITRE ATT&CK, NIST CSF 2.0, CIS Controls v8 and
+RFC 9116. Defensive use only.
+
+## Development
+
+```bash
+git clone https://github.com/aselhus53-art/cybershield-ai.git
+cd cybershield-ai
+npm test                       # node:test suite (no install step needed)
+node bin/cybershield-check.js --help
+python3 -m http.server 8000    # PWA at http://localhost:8000
+```
+
+Project layout: `index.html` + `manifest.webmanifest` + `sw.js` (PWA),
+`bin/` + `lib/` (CLI, pure logic separated from I/O), `test/` (tests +
+fixtures), `docs/` (release and launch materials).
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
+[CHANGELOG.md](CHANGELOG.md).
+
+## Roadmap
+
+- More assistant topics and guided checklists per platform
+- Additional secret patterns and log formats
+- Signed releases and SBOM generation
+- Community translations
 
 ## License
 
-Released under the [MIT License](./LICENSE).  
-Copyright (c) 2026 Aseel Al-Rusabi.
-
-This is a strictly non-commercial, free, open-source project.
+[MIT](LICENSE) © 2026 Aseel Al-Rusabi (Gouda, Netherlands).
+Free for everyone — including the people who need it most.

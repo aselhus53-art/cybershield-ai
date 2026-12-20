@@ -1,0 +1,6 @@
+Return-Path: <bounce@totally-different.example.net>
+From: "Your Bank" <alerts@yourbank.example.nl>
+Reply-To: <help@totally-different.example.net>
+Subject: Verify now
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=totally-different.example.net; dkim=fail header.d=totally-different.example.net; dmarc=fail header.from=yourbank.example.nl
+DKIM-Signature: v=1; a=rsa-sha256; d=totally-different.example.net; s=mail; bh=abc; b=def

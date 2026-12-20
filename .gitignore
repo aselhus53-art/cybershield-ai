@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+*.zip
+.DS_Store
+npm-debug.log*
+coverage/
+.env
+.env.*
+!.env.example
+# PWA icons are generated at deploy time (scripts/generate-icons.mjs)
+icons/*.png

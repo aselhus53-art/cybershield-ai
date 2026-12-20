@@ -1,37 +1,48 @@
-# Contributing
+# Contributing to CyberShield AI
 
-Thank you for helping improve CyberShield AI. This project stays useful only if it remains local, defensive, and reviewable.
+Thanks for helping make defensive security tooling free, private and accessible.
 
 ## Ground rules
 
-- Keep the site 100% static, zero-build, and zero-dependency
-- Do not add analytics, CDNs, remote fonts, cookies, or network calls
-- Do not weaken the Content-Security-Policy, especially `connect-src 'none'`
-- Keep offensive assistance out of the assistant and the docs
-- Preserve Arabic RTL, English, and Dutch strings for every new UI label
-- Do not add personal phone numbers, street addresses, or private emails
+- **Defensive only.** Contributions must help people protect systems. No
+  exploit, phishing-kit, credential-stuffing or evasion functionality.
+- **Local-first privacy.** No telemetry, analytics, trackers, cookies or
+  third-party CDNs — in the PWA or the CLI. Analysis must run on the user's
+  device. The only network calls allowed are ones the user explicitly asks
+  for (e.g. `headers <url>` fetching that URL).
+- **Zero runtime dependencies** for the CLI. Node >= 18 built-ins only.
+- **Deterministic scoring.** Same input must produce the same score,
+  regardless of UI language.
 
 ## Development
 
 ```bash
-python3 -m http.server 8080
-node --test
+git clone https://github.com/aselhus53-art/cybershield-ai.git
+cd cybershield-ai
+npm test                 # node:test suite, no install step needed
+node bin/cybershield-check.js --help
+python3 -m http.server 8000   # then open http://localhost:8000 for the PWA
 ```
 
-Open `http://localhost:8080/` or serve the parent folder so the app is available under `/cybershield-ai/`.
+Note: the service worker only registers on HTTPS or localhost, which is
+expected browser behaviour.
+
+## Adding a check or heuristic
+
+1. Put pure logic in `lib/` (no I/O), wire the CLI in `bin/`.
+2. Add tests in `test/cli.test.js` and fixtures in `test/fixtures/`.
+   Fixture secrets must be obviously fake (zeros/repeated letters).
+3. Explain scoring in the finding message itself — users should understand
+   *why* something was flagged, and get a concrete fix.
+4. Keep output mask-safe: never print a full secret or password.
+
+## Translations
+
+The web UI ships in Arabic (RTL), English and Dutch. Translation fixes are
+very welcome; keep security terminology consistent with the existing strings.
 
 ## Pull requests
 
-1. Describe the user-facing change and the privacy impact
-2. Add or update unit tests for analyzer logic
-3. Run `node --test` and confirm it passes
-4. If you change `index.html`, keep the CSP meta tag and avoid inline script or style
-5. Update `README.md` when tools or guarantees change
-
-## Accessibility
-
-New controls need a visible label, keyboard access, and a sufficient focus style. Status messages that appear after analysis should remain in an `aria-live` region.
-
-## Security reports
-
-Do not file public issues for undisclosed vulnerabilities. Follow [SECURITY.md](./SECURITY.md).
+- One topic per PR, with tests passing (`npm test`).
+- Describe the defensive use case and any scoring changes.
+- By contributing you agree your work is licensed under the MIT License.

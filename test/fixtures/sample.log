@@ -1,0 +1,10 @@
+Dec 20 01:12:01 server sshd[101]: Failed password for root from 203.0.113.10 port 51001 ssh2
+Dec 20 01:12:03 server sshd[102]: Failed password for root from 203.0.113.10 port 51002 ssh2
+Dec 20 01:12:05 server sshd[103]: Failed password for admin from 203.0.113.10 port 51003 ssh2
+Dec 20 01:12:07 server sshd[104]: Failed password for admin from 203.0.113.10 port 51004 ssh2
+Dec 20 01:12:09 server sshd[105]: Failed password for ubuntu from 203.0.113.10 port 51005 ssh2
+Dec 20 01:12:11 server sshd[106]: Failed password for ubuntu from 203.0.113.10 port 51006 ssh2
+Dec 20 01:13:00 server sshd[107]: Accepted password for ubuntu from 203.0.113.10 port 51007 ssh2
+Dec 20 01:14:00 server useradd[200]: new user: name=svc-backup, UID=1005
+Dec 20 01:15:00 server systemd[1]: auditd stopped by user request: systemctl stop auditd
+Dec 20 01:16:00 server cron[300]: routine backup finished ok
