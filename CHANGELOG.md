@@ -4,6 +4,15 @@ All notable changes to CyberShield AI / cybershield-check are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-20
+
+### Security
+- CSP hardening to meet the static privacy contract: all inline JavaScript
+  externalized to `app.js`/`pwa.js`, `script-src 'self'` with no
+  `'unsafe-inline'`, `connect-src 'none'`, and no inline `style` attributes
+  in `index.html`. Service-worker cache bumped to `v1.0.1` and precaches the
+  new scripts.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
