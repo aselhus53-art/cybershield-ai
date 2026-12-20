@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CyberShield AI is a free, privacy-first defensive cybersecurity toolkit that runs entirely in the browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none';">
+  <meta name="description" content="CyberShield AI is a free, privacy-first defensive cybersecurity toolkit that runs entirely in the browser. Zero telemetry, GDPR/AVG privacy by design.">
   <meta name="theme-color" content="#070b14">
   <meta name="referrer" content="no-referrer">
   <title>CyberShield AI — Defensive Security Toolkit</title>
@@ -26,12 +27,14 @@
         </div>
       </div>
       <div class="top-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <p class="telemetry-badge" data-i18n="telemetryBadge">Zero-Telemetry · connect-src 'none' · 100% Offline</p>
+        <div class="lang-switch" role="group" data-i18n-aria="langGroup" aria-label="Language">
           <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="nl" aria-pressed="false">NL</button>
         </div>
-        <button type="button" class="btn btn-primary" id="export-btn" data-i18n="export">Export report</button>
+        <button type="button" class="btn" id="export-json-btn" data-i18n="exportJson">Export JSON</button>
+        <button type="button" class="btn btn-primary" id="export-btn" data-i18n="export">Export Markdown</button>
       </div>
     </header>
 
@@ -49,6 +52,10 @@
           <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
           <span data-i18n="tabHeaders">Headers</span>
         </button>
+        <button class="tab" role="tab" id="tab-email" aria-controls="panel-email" aria-selected="false" data-tab="email">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          <span data-i18n="tabEmail">Email</span>
+        </button>
         <button class="tab" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" data-tab="logs">
           <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5"/></svg>
           <span data-i18n="tabLogs">Logs</span>
@@ -56,6 +63,10 @@
         <button class="tab" role="tab" id="tab-secrets" aria-controls="panel-secrets" aria-selected="false" data-tab="secrets">
           <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
           <span data-i18n="tabSecrets">Secrets</span>
+        </button>
+        <button class="tab" role="tab" id="tab-securitytxt" aria-controls="panel-securitytxt" aria-selected="false" data-tab="securitytxt">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h7l5 5v11H7z"/><path d="M14 4v5h5"/></svg>
+          <span data-i18n="tabSecurityTxt">security.txt</span>
         </button>
         <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" data-tab="about">
           <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 8h.01"/></svg>
@@ -70,7 +81,7 @@
               <h2 data-i18n="assistantTitle">Defensive AI Assistant</h2>
               <p data-i18n="assistantLead">Ask about hardening, phishing triage, incident response, and secure coding. Replies are generated locally.</p>
             </div>
-            <p class="privacy-note" data-i18n="privacyLocal">All analysis runs in this browser. Nothing is uploaded.</p>
+            <p class="privacy-note" data-i18n="privacyLocal">All analysis runs in this browser. Nothing is uploaded. Zero cookies, zero trackers, zero third-party CDNs.</p>
           </div>
           <div class="chips" id="quick-chips"></div>
           <div class="chat-log" id="chat-log" aria-live="polite"></div>
@@ -80,7 +91,11 @@
               <textarea id="chat-input" dir="auto" rows="3" maxlength="4000" data-i18n-placeholder="chatPlaceholder" placeholder="Example: How do I triage a suspected phishing email?"></textarea>
             </label>
             <div class="composer-row">
-              <button type="button" class="btn btn-ghost" id="chat-clear" data-i18n="clearChat">Clear chat</button>
+              <div class="toolbar">
+                <button type="button" class="btn" id="chat-sample" data-i18n="loadSample">Load sample</button>
+                <button type="button" class="btn" id="chat-refuse-sample" data-i18n="loadRefuseSample">Load refused-request sample</button>
+                <button type="button" class="btn btn-ghost" id="chat-clear" data-i18n="clearChat">Clear chat</button>
+              </div>
               <button type="submit" class="btn btn-primary" data-i18n="send">Send</button>
             </div>
           </form>
@@ -109,9 +124,10 @@
           <div class="panel-head">
             <div>
               <h2 data-i18n="headersTitle">HTTP Security Headers &amp; Config Auditor</h2>
-              <p data-i18n="headersLead">Paste response headers or server config. Get a grade, findings, and hardened Nginx, Apache, and Cloudflare snippets.</p>
+              <p data-i18n="headersLead">Paste response headers or server config. Get a grade, findings, and hardened snippets.</p>
             </div>
           </div>
+          <p class="standards-note" data-i18n="headersStandards">Dutch open-standards alignment for HSTS, CSP, and related headers.</p>
           <label class="field" for="headers-input">
             <span data-i18n="headersLabel">Headers or server config</span>
             <textarea id="headers-input" dir="ltr" spellcheck="false" data-i18n-placeholder="headersPlaceholder" placeholder="HTTP/1.1 200 OK&#10;Strict-Transport-Security: max-age=31536000"></textarea>
@@ -122,6 +138,26 @@
             <button type="button" class="btn btn-ghost" id="headers-clear" data-i18n="clear">Clear</button>
           </div>
           <div class="results" id="headers-results" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-email" aria-labelledby="tab-email" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="emailTitle">Email Header &amp; SPF/DKIM/DMARC/ARC Forensics</h2>
+              <p data-i18n="emailLead">Paste raw headers. The analyzer rebuilds the hop chain and checks authentication alignment.</p>
+            </div>
+          </div>
+          <p class="standards-note" data-i18n="emailStandards">SPF, DKIM, and DMARC alignment with Forum Standaardisatie and internet.nl.</p>
+          <label class="field" for="email-input">
+            <span data-i18n="emailLabel">Raw email headers</span>
+            <textarea id="email-input" dir="ltr" spellcheck="false" data-i18n-placeholder="emailPlaceholder" placeholder="Paste Received, Authentication-Results, From, Return-Path, Reply-To, DKIM-Signature…"></textarea>
+          </label>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" id="email-run" data-i18n="analyze">Analyze</button>
+            <button type="button" class="btn" id="email-sample" data-i18n="emailSample">Load sample spoofed header</button>
+            <button type="button" class="btn btn-ghost" id="email-clear" data-i18n="clear">Clear</button>
+          </div>
+          <div class="results" id="email-results" aria-live="polite"></div>
         </section>
 
         <section class="panel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" hidden>
@@ -138,6 +174,8 @@
           <div class="toolbar">
             <button type="button" class="btn btn-primary" id="logs-run" data-i18n="analyze">Analyze</button>
             <button type="button" class="btn" id="logs-sample" data-i18n="loadSample">Load sample</button>
+            <button type="button" class="btn" id="logs-export-json" data-i18n="exportLogsJson">Export JSON</button>
+            <button type="button" class="btn" id="logs-export-md" data-i18n="exportLogsMd">Export Markdown</button>
             <button type="button" class="btn btn-ghost" id="logs-clear" data-i18n="clear">Clear</button>
           </div>
           <div class="results" id="logs-results" aria-live="polite"></div>
@@ -162,20 +200,88 @@
                 <button type="button" class="btn btn-ghost" id="secrets-clear" data-i18n="clear">Clear</button>
               </div>
             </div>
-            <div>
+            <form id="password-form">
               <label class="field" for="password-input">
                 <span data-i18n="passwordLabel">Password to evaluate</span>
                 <input id="password-input" type="password" dir="ltr" autocomplete="new-password" data-i18n-placeholder="passwordPlaceholder" placeholder="Type a password to score locally">
               </label>
               <div class="toolbar">
-                <button type="button" class="btn btn-primary" id="password-run" data-i18n="checkPassword">Check password</button>
+                <button type="submit" class="btn btn-primary" id="password-run" data-i18n="checkPassword">Check password</button>
+                <button type="button" class="btn" id="password-sample" data-i18n="loadSample">Load sample</button>
                 <button type="button" class="btn" id="password-toggle" data-i18n="showPassword">Show</button>
               </div>
               <p class="hint" data-i18n="passwordHint">The password is never stored or sent anywhere.</p>
-            </div>
+            </form>
           </div>
           <div class="results" id="secrets-results" aria-live="polite"></div>
           <div class="results" id="password-results" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" role="tabpanel" id="panel-securitytxt" aria-labelledby="tab-securitytxt" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 data-i18n="stxtTitle">RFC 9116 security.txt Validator &amp; Generator</h2>
+              <p data-i18n="stxtLead">Validate a pasted security.txt against RFC 9116, or generate a compliant file.</p>
+            </div>
+          </div>
+          <p class="standards-note" data-i18n="stxtStandards">NCSC-NL CVD and RFC 9116 guidance.</p>
+          <div class="toolbar" role="group" data-i18n-aria="stxtMode" aria-label="Mode">
+            <button type="button" class="btn" id="stxt-mode-validate" aria-pressed="true" data-i18n="stxtValidate">Validate</button>
+            <button type="button" class="btn" id="stxt-mode-generate" aria-pressed="false" data-i18n="stxtGenerate">Generate</button>
+          </div>
+          <div id="stxt-validate-pane">
+            <label class="field" for="stxt-input">
+              <span data-i18n="stxtLabel">Existing security.txt</span>
+              <textarea id="stxt-input" dir="ltr" spellcheck="false" data-i18n-placeholder="stxtPlaceholder" placeholder="Contact: https://example.com/security"></textarea>
+            </label>
+            <div class="toolbar">
+              <button type="button" class="btn btn-primary" id="stxt-run" data-i18n="analyze">Analyze</button>
+              <button type="button" class="btn" id="stxt-sample" data-i18n="loadSample">Load sample</button>
+              <button type="button" class="btn btn-ghost" id="stxt-clear" data-i18n="clear">Clear</button>
+            </div>
+          </div>
+          <form id="stxt-generate-pane" class="stxt-form" hidden>
+            <div class="grid-2">
+              <label class="field" for="stxt-contact">
+                <span data-i18n="stxtContact">Contact URI</span>
+                <input id="stxt-contact" type="text" dir="ltr" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-expires">
+                <span data-i18n="stxtExpires">Expires</span>
+                <input id="stxt-expires" type="text" dir="ltr" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-canonical">
+                <span data-i18n="stxtCanonical">Canonical URL</span>
+                <input id="stxt-canonical" type="text" dir="ltr" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-policy">
+                <span data-i18n="stxtPolicy">Policy URL</span>
+                <input id="stxt-policy" type="text" dir="ltr" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-languages">
+                <span data-i18n="stxtLanguages">Preferred-Languages</span>
+                <input id="stxt-languages" type="text" dir="ltr" value="en, nl, ar" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-encryption">
+                <span data-i18n="stxtEncryption">Encryption URL</span>
+                <input id="stxt-encryption" type="text" dir="ltr" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-ack">
+                <span data-i18n="stxtAck">Acknowledgments URL</span>
+                <input id="stxt-ack" type="text" dir="ltr" autocomplete="off">
+              </label>
+              <label class="field" for="stxt-hiring">
+                <span data-i18n="stxtHiring">Hiring URL</span>
+                <input id="stxt-hiring" type="text" dir="ltr" autocomplete="off">
+              </label>
+            </div>
+            <div class="toolbar">
+              <button type="submit" class="btn btn-primary" data-i18n="stxtBuild">Generate security.txt</button>
+              <button type="button" class="btn" id="stxt-fill" data-i18n="stxtFillExample">Fill example form</button>
+              <button type="button" class="btn" id="stxt-download" data-i18n="stxtDownload">Download security.txt</button>
+            </div>
+          </form>
+          <div class="results" id="stxt-results" aria-live="polite"></div>
         </section>
 
         <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
@@ -196,8 +302,16 @@
               </ul>
             </article>
             <article class="about-card">
-              <h3 data-i18n="aboutPrivacyTitle">Privacy</h3>
-              <p data-i18n="aboutPrivacy">Every check runs locally. No backend, no API key, no analytics, and no third-party requests are required for analysis.</p>
+              <h3 data-i18n="aboutPrivacyTitle">Privacy by design</h3>
+              <p data-i18n="aboutPrivacy">Every check runs locally. No personal data leaves this browser.</p>
+            </article>
+            <article class="about-card">
+              <h3 data-i18n="aboutStandardsTitle">Standards alignment</h3>
+              <p data-i18n="aboutStandards">Architectural alignment with European and Dutch standards; not a formal certification.</p>
+            </article>
+            <article class="about-card">
+              <h3 data-i18n="aboutA11yTitle">Accessibility</h3>
+              <p data-i18n="aboutA11y">Trilingual WCAG 2.1 AA design.</p>
             </article>
             <article class="about-card">
               <h3 data-i18n="aboutUseTitle">Defensive use</h3>
@@ -213,16 +327,17 @@
     </div>
 
     <footer class="footer">
+      <p class="telemetry-badge" data-i18n="gdprBadge">GDPR/AVG Art. 5 &amp; 25 · no personal data leaves this browser</p>
       <p data-i18n="footerCredit">CyberShield AI · MIT · Aseel Al-Rusabi · Gouda, Netherlands</p>
       <p class="footer-links">
         <a href="https://github.com/aselhus53-art" rel="noopener noreferrer">GitHub</a>
         <a href="https://aselhus53-art.github.io/" rel="noopener noreferrer" data-i18n="portfolio">Portfolio</a>
         <a href="https://www.linkedin.com/in/aseel-al-rusabi-93969a1b2" rel="noopener noreferrer">LinkedIn</a>
       </p>
-      <p data-i18n="footerPrivacy">Privacy-first: analysis stays on this device.</p>
+      <p data-i18n="footerPrivacy">Zero-Telemetry · connect-src 'none' · 100% Offline · GDPR/AVG privacy by design</p>
     </footer>
   </div>
   <noscript>CyberShield AI needs JavaScript for local analysis. / يتطلب CyberShield AI تفعيل JavaScript. / CyberShield AI heeft JavaScript nodig.</noscript>
-  <script src="./app.js"></script>
+  <script type="module" src="./src/app.js"></script>
 </body>
 </html>

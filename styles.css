@@ -21,7 +21,7 @@
   --radius-sm: 10px;
   --font: "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
   --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --header-h: 72px;
+  --header-h: 88px;
   --focus: 0 0 0 3px rgba(62, 224, 196, 0.35);
 }
 
@@ -148,6 +148,36 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.telemetry-badge {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(62, 224, 196, 0.35);
+  background: var(--accent-dim);
+  color: #c9f7ee;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.standards-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stxt-form input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 12px;
 }
 
 .lang-switch {
@@ -327,7 +357,8 @@ label.field {
 textarea,
 input[type="text"],
 input[type="password"],
-input[type="search"] {
+input[type="search"],
+input[type="url"] {
   width: 100%;
   border: 1px solid var(--line);
   background: var(--bg-input);
@@ -533,6 +564,11 @@ input[dir="ltr"],
 .badge.critical {
   background: rgba(255, 107, 122, 0.16);
   color: var(--danger);
+}
+
+.badge.missing {
+  background: rgba(154, 171, 196, 0.16);
+  color: var(--muted);
 }
 
 .flag-list ul,
