@@ -202,6 +202,95 @@ Next steps:
   exploit anything, or replace a professional security audit.
 - **Reporting vulnerabilities:** see [SECURITY.md](SECURITY.md).
 
+## How scoring works
+
+### Phishing score (0–100)
+
+Deterministic additive heuristics — same input, same score, in any UI
+language. Nothing subtracts points; a low score means *few signals were
+found*, not that a message is proven safe. Main factors (per URL unless
+noted):
+
+| Signal | Points |
+|---|---:|
+| Brand lookalike host (e.g. mentions PayPal/ING/DigiD, not an official domain) | +30 |
+| Raw IP address as host | +30 |
+| Punycode (`xn--`) host | +25 |
+| Urgency/pressure language (EN/AR/NL, scaled by hits) | +13 to +25 |
+| `@` in URL hiding the real host | +20 |
+| Executable attachment mentioned (.exe/.scr/.jar/…) | +20 |
+| Plain HTTP link | +15 |
+| Many subdomains (≥5 labels) | +15 |
+| Suspicious TLD (.top/.xyz/.click/…) or URL shortener | +12 |
+| Credential words in URL (login/verify/secure/…), unparseable URL | +10 |
+| Long URL, many hyphens, heavy percent-encoding | +8 each |
+| Generic greeting ("Dear customer", "Beste klant", …) | +6 |
+
+Severity bands: **0–9 MINIMAL · 10–24 LOW · 25–49 MEDIUM · 50–74 HIGH ·
+75–100 CRITICAL**. Interpret MEDIUM as "verify before acting" and HIGH+
+as "do not click; contact the supposed sender via an official channel".
+Limits: wording/URL heuristics cannot see sender reputation, attachment
+contents, or where a link ultimately redirects — a clean-looking message
+can still be malicious, and legitimate bulk mail can score points.
+
+### Log severity and MITRE ATT&CK tags
+
+Each log line is matched against ordered regex rules and gets **one**
+technique tag (first match wins): T1110 Brute Force (failed logins, HIGH),
+T1078 Valid Accounts (successful login, MEDIUM), T1136 Create Account
+(HIGH), T1059.001 encoded/hidden PowerShell (HIGH), T1059.004
+`curl|sh`-style shell (MEDIUM), T1548 sudo-to-root (MEDIUM), T1562.001
+defenses/logging disabled (CRITICAL), T1041 exfiltration patterns
+(CRITICAL). Overall severity is the highest event severity, escalated to
+CRITICAL when ≥5 failed logins coincide with a successful login. Tags are
+triage hints based on line patterns, not proof of compromise.
+
+## CLI exit codes, JSON and CI
+
+| Exit code | Meaning |
+|---|---|
+| `0` | OK / no blocking findings |
+| `1` | Findings or validation failure (headers score < 60, phishing ≥ 50, secrets found, invalid security.txt, weak password < 40 bits, email auth failure, HIGH/CRITICAL logs) |
+| `2` | Usage error (unknown command/flags) |
+
+Every command supports `--json` for machine-readable output (real,
+trimmed):
+
+```console
+$ npx cybershield-check phishing --json "URGENT verify your account: http://paypal-secure-login.example.top/login"
+{
+  "command": "phishing",
+  "score": 85,
+  "severity": "CRITICAL",
+  "findings": [
+    { "id": "brand-lookalike", "points": 30, "message": "Host paypal-secure-login.example.top mentions \"paypal\" but is not an official paypal domain (paypal.com, paypal.nl)." },
+    ...
+  ]
+}
+```
+
+Gate a GitHub Actions job on the exit code — the step fails the build
+when headers regress below the threshold:
+
+```yaml
+- name: Security headers must not regress
+  run: npx cybershield-check headers https://staging.example.org
+- name: No committed secrets
+  run: npx cybershield-check secrets .
+```
+
+Safe sample inputs for every check live in [`examples/`](examples/)
+(fake values only, run fully offline).
+
+## Contributing and reporting
+
+- **Bugs, false positives/negatives, translation fixes:** open an
+  [issue](https://github.com/aselhus53-art/cybershield-ai/issues) — for a
+  scoring false positive, paste the (sanitized) input and the score you
+  got. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and PR guidance.
+- **Vulnerabilities in CyberShield AI itself:** report privately per
+  [SECURITY.md](SECURITY.md), not in a public issue.
+
 ## Development
 
 ```bash
