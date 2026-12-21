@@ -31,8 +31,9 @@ jobs:
         run: node scripts/generate-icons.mjs
       - name: Stage PWA files only
         run: |
-          mkdir -p _site/icons _site/.well-known
-          cp index.html app.js pwa.js manifest.webmanifest sw.js favicon.svg .nojekyll _site/
+          mkdir -p _site/icons _site/screenshots _site/.well-known
+          cp index.html app.js pwa.js manifest.webmanifest sw.js favicon.svg og.png .nojekyll _site/
+          cp screenshots/*.png _site/screenshots/
           cp icons/*.png _site/icons/
           cp .well-known/security.txt _site/.well-known/
       - uses: actions/configure-pages@v5
