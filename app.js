@@ -567,9 +567,11 @@ function addMsg(who,html){
   div.innerHTML='<div class="who">'+esc(who==="user"?T("asYou"):T("asBot"))+'</div>'+html;
   log.appendChild(div); log.scrollTop=log.scrollHeight; return div;
 }
+var chatHasUserMsg=false;
 function welcomeMsg(){ addMsg("bot","<p>"+esc(T("asWelcome"))+"</p>"); }
 function askAssistant(q){
   q=String(q||"").trim(); if(!q) return;
+  chatHasUserMsg=true;
   addMsg("user","<p>"+esc(q)+"</p>");
   document.getElementById("asInput").value="";
   var typing=addMsg("bot",'<span class="typing" aria-label="…"><i></i><i></i><i></i></span>');
@@ -589,7 +591,7 @@ function initAssistant(){
     if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); askAssistant(this.value); }
   });
   document.getElementById("asClear").addEventListener("click",function(){
-    document.getElementById("chatLog").innerHTML=""; welcomeMsg();
+    document.getElementById("chatLog").innerHTML=""; chatHasUserMsg=false; welcomeMsg();
   });
 }
 
@@ -1300,6 +1302,8 @@ function setLanguage(lang){
   LANG=lang;
   applyI18n();
   renderChips();
+  /* welcome bubble follows the UI language until a real conversation starts */
+  if(!chatHasUserMsg){ document.getElementById("chatLog").innerHTML=""; welcomeMsg(); }
   renderChecklist();
   renderPlaybook();
   renderGuides();

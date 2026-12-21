@@ -4,6 +4,13 @@ All notable changes to CyberShield AI / cybershield-check are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-21
+
+### Fixed
+- Assistant welcome message now follows the UI language when switching
+  Arabic/English/Dutch (previously stayed in Arabic until the chat was
+  cleared). Service-worker cache bumped to `v1.0.2`.
+
 ## [1.0.1] - 2026-12-20
 
 ### Security

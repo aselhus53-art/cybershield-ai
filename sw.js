@@ -1,6 +1,6 @@
 /* CyberShield AI service worker — offline app shell, same-origin only.
    Bump CACHE_VERSION on every release so old caches are cleaned up. */
-const CACHE_VERSION = "v1.0.1";
+const CACHE_VERSION = "v1.0.2";
 const CACHE_NAME = `cybershield-ai-${CACHE_VERSION}`;
 const PRECACHE = [
   "./",

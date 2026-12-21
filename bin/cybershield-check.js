@@ -13,7 +13,7 @@ import { hashData } from "../lib/hash.js";
 import { analyzeEmailHeaders } from "../lib/email.js";
 import { analyzeLogs } from "../lib/logs.js";
 
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 
 const HELP = `cybershield-check v${VERSION} — defensive security toolkit CLI
 Local-first, zero dependencies, zero telemetry. Web version (offline PWA):
