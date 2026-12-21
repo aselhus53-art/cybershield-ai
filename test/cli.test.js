@@ -217,3 +217,23 @@ test("cli: hash text and file", async () => {
   assert.equal(f.code, 0);
   assert.match(f.stdout, /^[0-9a-f]{64}/);
 });
+test("cli: secrets warns and exits 1 when a >1MB file is skipped", async () => {
+  const { mkdtemp, writeFile } = await import("node:fs/promises");
+  const os = await import("node:os");
+  const dir = await mkdtemp(path.join(os.tmpdir(), "cs-secrets-"));
+  const big = path.join(dir, "big.txt");
+  await writeFile(big, "x".repeat(1024 * 1024 + 10));
+  const human = await runCli(["secrets", big]);
+  assert.equal(human.code, 1);
+  assert.match(human.stdout, /SKIPPED/);
+  const json = await runCli(["secrets", big, "--json"]);
+  assert.equal(json.code, 1);
+  const parsed = JSON.parse(json.stdout);
+  assert.equal(parsed.skippedFiles.length, 1);
+  assert.equal(parsed.scannedFiles, 0);
+});
+test("cli: headers invalid URL gives a clear error", async () => {
+  const r = await runCli(["headers", "not-a-url"]);
+  assert.equal(r.code, 2);
+  assert.match(r.stderr, /invalid URL/);
+});

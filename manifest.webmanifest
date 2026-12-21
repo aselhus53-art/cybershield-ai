@@ -1,1 +1,62 @@
-{"background_color":"#05080f","categories":["security","utilities","productivity"],"description":"Local defensive cybersecurity toolkit: phishing triage, security headers, email authentication, log analysis, secrets scanning and security.txt tools. Zero telemetry, works 100% offline.","dir":"ltr","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/maskable-512.png","type":"image/png"}],"id":"./","lang":"en","name":"CyberShield AI — Defensive Security Toolkit","orientation":"any","scope":"./","short_name":"CyberShield","start_url":"./","theme_color":"#05080f"}
+{
+  "background_color": "#05080f",
+  "categories": [
+    "security",
+    "utilities",
+    "productivity"
+  ],
+  "description": "Local defensive cybersecurity toolkit: phishing triage, security headers, email authentication, log analysis, secrets scanning and security.txt tools. Zero telemetry, works 100% offline.",
+  "dir": "ltr",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "lang": "en",
+  "name": "CyberShield AI — Defensive Security Toolkit",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "CyberShield",
+  "start_url": "./",
+  "theme_color": "#05080f",
+  "screenshots": [
+    {
+      "src": "screenshots/screenshot-wide.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "CyberShield AI — local defensive security toolkit"
+    },
+    {
+      "src": "screenshots/screenshot-narrow.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "CyberShield AI — works 100% offline"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Phishing indicator",
+      "url": "./#phishing",
+      "description": "Check a suspicious link or message locally"
+    }
+  ]
+}

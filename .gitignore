@@ -9,3 +9,5 @@ coverage/
 !.env.example
 # PWA icons are generated at deploy time (scripts/generate-icons.mjs)
 icons/*.png
+og.png
+screenshots/*.png

@@ -1,0 +1,146 @@
+{
+  "version": "1.0.4",
+  "referenceLanguage": "en",
+  "languages": [
+    "en",
+    "ar",
+    "nl"
+  ],
+  "terms": [
+    {
+      "id": "local-first",
+      "en": "Local-first / local processing",
+      "ar": "معالجة محلية على الجهاز",
+      "nl": "Lokale verwerking",
+      "note": "Analysis runs on the user's device; no data is sent out."
+    },
+    {
+      "id": "offline",
+      "en": "Works offline",
+      "ar": "يعمل دون اتصال",
+      "nl": "Werkt offline",
+      "note": "PWA features available without a network after first load."
+    },
+    {
+      "id": "zero-telemetry",
+      "en": "Zero telemetry, no trackers",
+      "ar": "بلا تتبع أو إرسال بيانات خارجية",
+      "nl": "Geen telemetrie of trackers",
+      "note": "Plain privacy statement; avoid legalistic wording."
+    },
+    {
+      "id": "phishing-score",
+      "en": "Phishing score (0–100)",
+      "ar": "مؤشر اشتباه التصيد (0–100)",
+      "nl": "Phishing-indicatie (0–100)",
+      "note": "An indicator/estimate from rules — never a definitive verdict."
+    },
+    {
+      "id": "explainable-score",
+      "en": "Explainable score",
+      "ar": "درجة قابلة للتفسير",
+      "nl": "Verklaarbare score",
+      "note": "Every point is itemised so users see why."
+    },
+    {
+      "id": "security-headers",
+      "en": "Security headers",
+      "ar": "ترويسات الأمان",
+      "nl": "Security headers",
+      "note": "Dutch keeps the English term (standard usage); Arabic uses ترويسات الأمان."
+    },
+    {
+      "id": "ready-fixes",
+      "en": "Ready-to-use fixes",
+      "ar": "إصلاحات جاهزة",
+      "nl": "Kant-en-klare fixes",
+      "note": "Copy-paste configuration snippets."
+    },
+    {
+      "id": "email-authentication",
+      "en": "Email authentication",
+      "ar": "مصادقة البريد",
+      "nl": "E-mailverificatie",
+      "note": "Umbrella term for SPF/DKIM/DMARC checks."
+    },
+    {
+      "id": "spf-dkim-dmarc",
+      "en": "SPF / DKIM / DMARC checks",
+      "ar": "فحوصات SPF / DKIM / DMARC",
+      "nl": "SPF / DKIM / DMARC-controles",
+      "note": "Abbreviations stay in Latin script in all languages."
+    },
+    {
+      "id": "log-analysis",
+      "en": "Log analysis",
+      "ar": "تحليل السجلات",
+      "nl": "Loganalyse",
+      "note": "Local triage of pasted log lines."
+    },
+    {
+      "id": "mitre-links",
+      "en": "MITRE ATT&CK tags",
+      "ar": "روابط MITRE ATT&CK",
+      "nl": "MITRE ATT&CK-koppelingen",
+      "note": "Likely technique links, not proof of that technique."
+    },
+    {
+      "id": "secrets-scanner",
+      "en": "Secrets scanner",
+      "ar": "فاحص الأسرار الحساسة",
+      "nl": "Secrets-scanner",
+      "note": "Clarify in subtitle: API keys, tokens, passwords (مفاتيح/رموز)."
+    },
+    {
+      "id": "securitytxt-validator",
+      "en": "security.txt validator",
+      "ar": "مدقق security.txt",
+      "nl": "security.txt-validator",
+      "note": "File name security.txt is never translated."
+    },
+    {
+      "id": "cli",
+      "en": "CLI",
+      "ar": "واجهة سطر الأوامر (CLI)",
+      "nl": "CLI",
+      "note": "npx cybershield-check; keep CLI in Latin script."
+    },
+    {
+      "id": "false-positive-negative",
+      "en": "False positive / false negative",
+      "ar": "إيجابي كاذب / سلبي كاذب",
+      "nl": "Fout-positief / fout-negatief",
+      "note": "Explain in the limits section for non-specialists."
+    }
+  ],
+  "doNotTranslate": [
+    "MITRE ATT&CK",
+    "SPF",
+    "DKIM",
+    "DMARC",
+    "CLI",
+    "security.txt",
+    "npx cybershield-check",
+    "PWA",
+    "MIT",
+    "CSP",
+    "HSTS",
+    "XSS",
+    "MFA",
+    "OWASP",
+    "GDPR/AVG",
+    "Node.js",
+    "npm",
+    "GitHub",
+    "JSON",
+    "Markdown"
+  ],
+  "usageRules": [
+    "Indicator, not verdict: scores are heuristic estimates (مؤشر/تقدير, indicatie/inschatting); never phrase them as proof.",
+    "Short label + subtitle: keep button/tab labels short; put the explanation in a subtitle or tooltip.",
+    "Latin script stays: standard names/abbreviations/commands (see Do Not Translate) are never transliterated.",
+    "LTR isolation: commands, paths, headers and code inside Arabic (RTL) text live in dir=ltr / unicode-bidi:isolate containers.",
+    "Key parity: every i18n key exists in ar, en and nl (159 keys at v1.0.4); add new keys to all three in the same change.",
+    "Same score everywhere: UI and CLI weights are identical and parity-tested (test/parity.test.js)."
+  ]
+}

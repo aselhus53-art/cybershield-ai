@@ -7,48 +7,49 @@ ar:{
  skip:"تخطَّ إلى المحتوى", tagline:"مجموعة أدوات أمنية دفاعية محلية",
  heroTitle:'دافع عن نفسك رقمياً — <span class="accent">دون أن تغادر بياناتك متصفحك</span>',
  heroLead:"CyberShield AI مجموعة أدوات أمنية دفاعية تعمل بالكامل داخل متصفحك: مساعد دفاعي محلي، تحليل روابط التصيّد، فحص ترويسات الأمان، التحقق من مصادقة البريد، تحليل السجلات، كشف الأسرار المسرّبة، وأدوات تحصين عملية.",
- priv1:"كل التحليل محلي في المتصفح", priv2:"لا يُرفع أي شيء إلى خادم", priv3:"صفر ملفات تعريف ارتباط", priv4:"صفر متعقّبات", priv5:"صفر مكتبات خارجية (CDN)",
+ priv1:"معالجة محلية على الجهاز", priv2:"يعمل دون اتصال — لا إرسال بيانات", priv3:"بلا تتبع أو إرسال بيانات خارجية", priv4:"صفر متعقّبات", priv5:"صفر مكتبات خارجية (CDN)",
  ctaAssistant:"اسأل المساعد الدفاعي", ctaPhishing:"افحص رابطاً مشبوهاً", ctaChecklist:"ابدأ قائمة التحصين",
  navCore:"الأدوات الأساسية", navExtra:"أدوات إضافية",
- tab_assistant:"المساعد", tab_phishing:"التصيّد", tab_headers:"الترويسات", tab_email:"البريد", tab_logs:"السجلات", tab_secrets:"الأسرار", tab_sectxt:"security.txt", tab_toolkit:"مولّدات وتجزئة", tab_checklist:"قائمة التحصين", tab_playbook:"خطة الاستجابة", tab_guides:"الأدلة", tab_about:"حول",
+ tab_assistant:"المساعد", tab_phishing:"التصيّد", tab_headers:"الترويسات", tab_email:"البريد", tab_logs:"السجلات", tab_secrets:"الأسرار الحساسة", tab_sectxt:"security.txt", tab_toolkit:"مولّدات وتجزئة", tab_checklist:"قائمة التحصين", tab_playbook:"خطة الاستجابة", tab_guides:"الأدلة", tab_about:"حول",
  gdpr:"GDPR/AVG المادتان 5 و25 · لا تغادر أي بيانات شخصية هذا المتصفح",
+ offlineNote:"يعمل دون اتصال: بعد أول تحميل تعمل كل الفحوصات من الذاكرة المحلية على جهازك، ولا يحتاج أي فحص في هذا التطبيق إلى شبكة. جلب ترويسات موقع حي متاح فقط في CLI بأمر صريح منك.",
  footNote:"كل الأدوات تعمل محلياً في متصفحك. صفر ملفات تعريف ارتباط، صفر متعقّبات، ولا تُرسل أي بيانات إلى أي مكان.",
  copied:"تم النسخ إلى الحافظة ✓", copyFail:"تعذّر النسخ التلقائي — انسخ يدوياً", copy:"نسخ",
  analyze:"حلّل", clear:"مسح", sampleBad:"جرّب مثالاً خطيراً", sampleGood:"جرّب مثالاً آمناً", sample:"حمّل مثالاً",
  emptyInput:"الصق شيئاً أولاً ثم اضغط «حلّل» — أو جرّب أحد الأمثلة الجاهزة.",
- howScore:"كيف تُحسب هذه النتيجة؟", nextSteps:"الخطوات التالية العملية", findings:"النتائج", scoreOf:"من 100",
- sev_CRITICAL:"حرج", sev_HIGH:"عالٍ", sev_MEDIUM:"متوسط", sev_LOW:"منخفض", sev_INFO:"معلومة",
+ howScore:"كيف يُحسب هذا المؤشر؟ (درجة قابلة للتفسير)", nextSteps:"الخطوات التالية العملية", findings:"النتائج", scoreOf:"من 100",
+ sev_CRITICAL:"حرج", sev_HIGH:"عالٍ", sev_MEDIUM:"متوسط", sev_LOW:"منخفض", sev_MINIMAL:"ضئيل", sev_INFO:"معلومة",
  /* assistant */
  asTitle:"المساعد الدفاعي الذكي", asSub:"اسأل عن التحصين، فرز التصيّد، الاستجابة للحوادث، والبرمجة الآمنة. تُولَّد الردود محلياً في متصفحك.",
  asNotice:"كل التحليل يعمل في هذا المتصفح. لا يُرفع أي شيء. صفر ملفات تعريف ارتباط، صفر متعقّبات، صفر مكتبات خارجية.",
- asHonest:"مساعد محلي قائم على قواعد ومعرفة مدمجة — ليس نموذج ذكاء اصطناعي متصلاً بالإنترنت، ولا يرسل أسئلتك إلى أي مكان.",
+ asHonest:"مساعد محلي قائم على قواعد وأنماط وتقييم قابل للتفسير (heuristic) — لا نموذج تعلم آلي، ولا — ليس نموذج ذكاء اصطناعي متصلاً بالإنترنت، ولا يرسل أسئلتك إلى أي مكان.",
  asWelcome:"مرحباً. أنا مساعد دفاعي محلي قائم على قواعد مدمجة. اسألني عن كلمات المرور والمصادقة الثنائية، التصيّد، تحصين الواي فاي والراوتر، النسخ الاحتياطي، الاستجابة للحوادث، أو البرمجة الآمنة. أقدّم إرشادات دفاعية فقط، وأرفض طلبات الاختراق والبرمجيات الخبيثة.",
  asLabel:"سؤالك الدفاعي", asPh:"مثال: كيف أؤمّن شبكة الواي فاي في المنزل؟", asSend:"إرسال", asClear:"مسح المحادثة", asYou:"أنت", asBot:"المساعد الدفاعي",
  asTopics:"مواضيع مقترحة",
  /* phishing */
- phTitle:"محلّل التصيّد والروابط المشبوهة", phSub:"الصق رسالة بريد أو نصاً أو رابطاً مشبوهاً. يُحلَّل محلياً بحثاً عن مؤشرات التصيّد المعروفة.",
+ phTitle:"مؤشر اشتباه التصيد (0–100)", phSub:"الصق رسالة بريد أو نصاً أو رابطاً مشبوهاً. معالجة محلية على الجهاز دون إرسال بيانات — المؤشر تقدير قابل للتفسير، لا حكم قاطع.",
  phLabel:"النص أو الرابط المشبوه", phPh:"الصق هنا الرسالة أو الرابط المشبوه…",
  phHow:"تُجمع نقاط من إشارات ثابتة لا تعتمد على لغة الواجهة: عنوان IP بدل اسم النطاق، ترميز Punycode، بروتوكول HTTP، علامة @، نطاقات فرعية كثيرة، امتدادات نطاق مشبوهة، انتحال علامة تجارية، لغة استعجال (تُفحص بالعربية والإنجليزية والهولندية دائماً)، وطلب بيانات اعتماد. النتيجة نفسها لنفس الإدخال مهما كانت لغة الواجهة.",
  phVerdictBad:"يبدو هذا تصيّداً على الأرجح — لا تنقر ولا تُدخل أي بيانات.", phVerdictMid:"فيه مؤشرات مقلقة — تحقّق من المرسل عبر قناة أخرى قبل أي إجراء.", phVerdictGood:"لا مؤشرات تصيّد واضحة، لكن ابقَ حذراً وتحقق دائماً من النطاق.",
  /* headers */
- hdTitle:"محلّل ترويسات الأمان", hdSub:"الصق ترويسات استجابة HTTP لموقعك، وسنفحص 8 ترويسات أمان أساسية ونعطيك مقتطفات إصلاح جاهزة.",
+ hdTitle:"محلّل ترويسات الأمان", hdSub:"الصق ترويسات استجابة HTTP لموقعك، وسنفحص ترويسات الأمان (Security Headers) بأوزان موثقة ونعطيك إصلاحات جاهزة.",
  hdLabel:"ترويسات الاستجابة", hdPh:"Content-Security-Policy: default-src 'self'\nStrict-Transport-Security: max-age=31536000\n…",
- hdHow:"كل ترويسة من الثماني تساوي 12.5 نقطة. التقدير: A من 90، B من 75، C من 60، D من 40، وF أقل من ذلك. تُحتسب frame-ancestors داخل CSP بديلاً عن X-Frame-Options.",
+ hdHow:"درجة موزونة مطابقة لأداة CLI تماماً: CSP ‏25، HSTS ‏20، X-Content-Type-Options ‏15، منع التضمين 15، Referrer-Policy ‏10، Permissions-Policy ‏10، ومكافأة عزل عبر الأصول 5. التقدير: A من 90، B من 75، C من 60، D من 40، وF أقل من ذلك.",
  hdGrade:"التقدير", hdPresent:"موجودة", hdMissing:"مفقودة", hdFix:"مقتطفات الإصلاح الجاهزة",
  /* email */
- emTitle:"محلّل مصادقة البريد", emSub:"الصق ترويسات رسالة بريد (أو نتائج Authentication-Results) لفحص SPF وDKIM وDMARC وتطابق النطاقات.",
+ emTitle:"مصادقة البريد (SPF / DKIM / DMARC)", emSub:"الصق ترويسات رسالة بريد (أو نتائج Authentication-Results) لفحوصات SPF / DKIM / DMARC وتطابق النطاقات — دون استعلام DNS حي.",
  emLabel:"ترويسات البريد", emPh:"From: …\nReturn-Path: …\nAuthentication-Results: spf=fail dkim=none dmarc=fail …",
  emHow:"نفحص نتائج SPF وDKIM وDMARC المعلنة في الترويسات، ونقارن نطاق From مع Return-Path وReply-To. فشل المصادقة أو اختلاف النطاقات مؤشر قوي على الانتحال.",
  /* logs */
- lgTitle:"محلّل السجلات", lgSub:"الصق أسطر سجلات (خادم، مصادقة، جدار ناري) وسنصنّف الأحداث مع وسوم MITRE ATT&CK.",
+ lgTitle:"تحليل السجلات وروابط MITRE ATT&CK", lgSub:"الصق أسطر سجلات (خادم، مصادقة، جدار ناري) وسنصنّف الأحداث مع روابط MITRE ATT&CK المحتملة.",
  lgLabel:"أسطر السجل", lgPh:"الصق أسطر السجل هنا، سطراً لكل حدث…",
  lgHow:"تُطابَق كل سطر مع أنماط معروفة: محاولات تسجيل دخول فاشلة متكررة (T1110)، دخول ناجح بعد فشل (T1078)، إنشاء حساب (T1136)، PowerShell مشبوه (T1059.001)، تعطيل الدفاعات (T1562.001)، نقل بيانات كبير (T1041) وغيرها.",
  lgEvents:"حدثاً مصنّفاً", lgNone:"لم نجد أنماطاً معروفة في هذه الأسطر. جرّب المثال أو الصق سجلات مصادقة/نظام.",
  /* secrets */
- scTitle:"كاشف الأسرار المسرّبة وقوة كلمة المرور", scSub:"الصق كوداً أو ملف إعدادات أو نصاً لفحصه بحثاً عن مفاتيح وأسرار مكشوفة. يُقنَّع كل سر جزئياً ولا يغادر متصفحك.",
+ scTitle:"فاحص الأسرار الحساسة وقوة كلمة المرور", scSub:"الصق كوداً أو ملف إعدادات أو نصاً لفحصه بحثاً عن مفاتيح/رموز وصول وبيانات حساسة. تُقنَّع النتائج جزئياً ولا تغادر جهازك.",
  scLabel:"النص المراد فحصه", scPh:"الصق الكود أو النص هنا…",
  scHow:"نبحث عن أنماط معروفة: مفاتيح AWS وGitHub وStripe وGoogle وSlack، رموز JWT، المفاتيح الخاصة، وكلمات مرور مكتوبة صراحة. أي سر يظهر في كود أو سجل يجب اعتباره مكشوفاً وتدويره فوراً.",
- scClean:"لم نجد أسراراً معروفة الأنماط في هذا النص. تذكّر: غياب النتائج لا يضمن خلوّه من كل سر.",
+ scClean:"لم نرصد مؤشرات لبيانات حساسة معروفة الأنماط في هذا النص. تذكّر: غياب النتائج لا يضمن خلوّه من كل سر.",
  pwTitle:"فحص قوة كلمة المرور", pwLabel:"كلمة المرور (لا تغادر متصفحك)", pwPh:"اكتب كلمة مرور لفحصها محلياً…",
  show:"إظهار", hide:"إخفاء", pwEntropy:"الإنتروبيا التقريبية", pwBits:"بت",
  pwHow:"تُقدَّر الإنتروبيا من طول كلمة المرور وحجم مجموعة الأحرف المستخدمة، مع خصومات للأنماط المتكررة والمتسلسلة والكلمات الشائعة. 60 بت فأكثر جيد، و80 بت فأكثر ممتاز لعبارة مرور.",
@@ -85,42 +86,43 @@ en:{
  skip:"Skip to content", tagline:"Local defensive cybersecurity toolkit",
  heroTitle:'Defend yourself online — <span class="accent">without your data ever leaving your browser</span>',
  heroLead:"CyberShield AI is a defensive security toolkit that runs entirely in your browser: a local defensive assistant, phishing analysis, security-header checks, email authentication, log analysis, leaked-secret scanning, and practical hardening tools.",
- priv1:"All analysis runs locally in your browser", priv2:"Nothing is uploaded to a server", priv3:"Zero cookies", priv4:"Zero trackers", priv5:"Zero third-party CDNs",
+ priv1:"Local processing on your device", priv2:"Works offline — no data sent", priv3:"Zero telemetry, no trackers", priv4:"Zero trackers", priv5:"Zero third-party CDNs",
  ctaAssistant:"Ask the defensive assistant", ctaPhishing:"Check a suspicious link", ctaChecklist:"Start the hardening checklist",
  navCore:"Core tools", navExtra:"More tools",
  tab_assistant:"Assistant", tab_phishing:"Phishing", tab_headers:"Headers", tab_email:"Email", tab_logs:"Logs", tab_secrets:"Secrets", tab_sectxt:"security.txt", tab_toolkit:"Generator & Hash", tab_checklist:"Hardening checklist", tab_playbook:"Incident playbook", tab_guides:"Guides", tab_about:"About",
  gdpr:"GDPR/AVG Art. 5 & 25 · no personal data leaves this browser",
+ offlineNote:"Works offline: after the first load every check runs from the local cache on your device; no check in this app needs a network. Fetching a live site's headers is CLI-only, on your explicit command.",
  footNote:"Every tool runs locally in your browser. Zero cookies, zero trackers, and nothing is sent anywhere.",
  copied:"Copied to clipboard ✓", copyFail:"Automatic copy failed — copy manually", copy:"Copy",
  analyze:"Analyze", clear:"Clear", sampleBad:"Try a dangerous sample", sampleGood:"Try a safe sample", sample:"Load sample",
  emptyInput:"Paste something first, then press Analyze — or try one of the ready-made samples.",
- howScore:"How is this score calculated?", nextSteps:"Practical next steps", findings:"Findings", scoreOf:"/ 100",
- sev_CRITICAL:"CRITICAL", sev_HIGH:"HIGH", sev_MEDIUM:"MEDIUM", sev_LOW:"LOW", sev_INFO:"INFO",
+ howScore:"How is this indicator calculated? (explainable score)", nextSteps:"Practical next steps", findings:"Findings", scoreOf:"/ 100",
+ sev_CRITICAL:"CRITICAL", sev_HIGH:"HIGH", sev_MEDIUM:"MEDIUM", sev_LOW:"LOW", sev_MINIMAL:"MINIMAL", sev_INFO:"INFO",
  asTitle:"Defensive AI Assistant", asSub:"Ask about hardening, phishing triage, incident response, and secure coding. Replies are generated locally in your browser.",
  asNotice:"All analysis runs in this browser. Nothing is uploaded. Zero cookies, zero trackers, zero third-party CDNs.",
- asHonest:"A local rule-based assistant with a built-in knowledge base — not a cloud AI model, and your questions are never sent anywhere.",
+ asHonest:"A local rule-based/heuristic assistant with explainable scoring — no ML model. A local rule-based assistant with a built-in knowledge base — not a cloud AI model, and your questions are never sent anywhere.",
  asWelcome:"Welcome. I am a local, rule-based defensive assistant. Ask me about passwords & MFA, phishing, home Wi-Fi/router hardening, backups, incident response, or secure coding. I give defensive guidance only and refuse hacking and malware requests.",
  asLabel:"Your defensive question", asPh:"Example: How do I secure my home Wi-Fi?", asSend:"Send", asClear:"Clear chat", asYou:"You", asBot:"Defensive assistant",
  asTopics:"Suggested topics",
- phTitle:"Phishing & suspicious URL analyzer", phSub:"Paste a suspicious email, text, or URL. It is analyzed locally for known phishing indicators.",
+ phTitle:"Phishing indicator (0–100)", phSub:"Paste a suspicious email, text, or URL. Local processing on your device — an explainable estimate, not a definitive verdict.",
  phLabel:"Suspicious text or URL", phPh:"Paste the suspicious message or URL here…",
  phHow:"Points come from language-independent signals: raw IP host, punycode, plain HTTP, @ sign, many subdomains, suspicious TLDs, brand impersonation, urgency language (always checked in English, Arabic, and Dutch), and credential requests. The same input always gets the same score, whatever the UI language.",
  phVerdictBad:"This looks like phishing — do not click and do not enter any data.", phVerdictMid:"Worrying indicators present — verify the sender via another channel before acting.", phVerdictGood:"No clear phishing indicators, but stay alert and always check the domain.",
- hdTitle:"Security headers analyzer", hdSub:"Paste your site's HTTP response headers; we check 8 essential security headers and give ready-to-use fix snippets.",
+ hdTitle:"Security headers analyzer", hdSub:"Paste your site's HTTP response headers; we grade security headers with documented weights and give ready-to-use fixes.",
  hdLabel:"Response headers", hdPh:"Content-Security-Policy: default-src 'self'\nStrict-Transport-Security: max-age=31536000\n…",
- hdHow:"Each of the 8 headers is worth 12.5 points. Grades: A from 90, B from 75, C from 60, D from 40, F below that. A CSP frame-ancestors directive counts instead of X-Frame-Options.",
+ hdHow:"Weighted score, identical to the CLI: CSP 25, HSTS 20, X-Content-Type-Options 15, framing 15, Referrer-Policy 10, Permissions-Policy 10, cross-origin isolation bonus 5. Grades: A from 90, B from 75, C from 60, D from 40, F below that.",
  hdGrade:"Grade", hdPresent:"Present", hdMissing:"Missing", hdFix:"Ready fix snippets",
- emTitle:"Email authentication analyzer", emSub:"Paste email headers (or Authentication-Results) to check SPF, DKIM, DMARC, and domain alignment.",
+ emTitle:"Email authentication (SPF / DKIM / DMARC)", emSub:"Paste email headers (or Authentication-Results) to check SPF, DKIM, DMARC, and domain alignment.",
  emLabel:"Email headers", emPh:"From: …\nReturn-Path: …\nAuthentication-Results: spf=fail dkim=none dmarc=fail …",
  emHow:"We read the SPF/DKIM/DMARC results declared in the headers and compare the From domain with Return-Path and Reply-To. Authentication failure or domain mismatch is a strong spoofing indicator.",
- lgTitle:"Log analyzer", lgSub:"Paste log lines (server, auth, firewall) and we classify events with MITRE ATT&CK tags.",
+ lgTitle:"Log analysis & MITRE ATT&CK links", lgSub:"Paste log lines (server, auth, firewall) and we classify events with likely MITRE ATT&CK links.",
  lgLabel:"Log lines", lgPh:"Paste log lines here, one event per line…",
  lgHow:"Each line is matched against known patterns: repeated failed logins (T1110), success after failures (T1078), account creation (T1136), suspicious PowerShell (T1059.001), impairing defenses (T1562.001), large data transfer (T1041), and more.",
  lgEvents:"classified events", lgNone:"No known patterns found in these lines. Try the sample or paste auth/system logs.",
- scTitle:"Leaked-secret scanner & password strength", scSub:"Paste code, config, or text to scan for exposed keys and secrets. Every secret is partially masked and never leaves your browser.",
+ scTitle:"Secrets scanner & password strength", scSub:"Paste code, config, or text to scan for exposed keys, tokens, and sensitive data. Every secret is partially masked and never leaves your browser.",
  scLabel:"Text to scan", scPh:"Paste code or text here…",
  scHow:"We look for known patterns: AWS, GitHub, Stripe, Google, and Slack keys, JWTs, private keys, and hard-coded passwords. Any secret that appears in code or logs must be treated as exposed and rotated immediately.",
- scClean:"No known secret patterns found in this text. Note: no findings does not guarantee it is free of every secret.",
+ scClean:"No indicators of known sensitive-data patterns found in this text. Note: no findings does not guarantee it is free of every secret.",
  pwTitle:"Password strength check", pwLabel:"Password (never leaves your browser)", pwPh:"Type a password to check it locally…",
  show:"Show", hide:"Hide", pwEntropy:"Approximate entropy", pwBits:"bits",
  pwHow:"Entropy is estimated from length and character-pool size, with penalties for repeated/sequential patterns and common words. 60+ bits is good; 80+ bits is excellent for a passphrase.",
@@ -150,43 +152,44 @@ en:{
 nl:{
  skip:"Ga naar inhoud", tagline:"Lokale defensieve cybersecurity-toolkit",
  heroTitle:'Verdedig jezelf online — <span class="accent">zonder dat je gegevens je browser verlaten</span>',
- heroLead:"CyberShield AI is een defensieve security-toolkit die volledig in je browser draait: een lokale defensieve assistent, phishinganalyse, controle van security-headers, e-mailauthenticatie, loganalyse, scanning op gelekte geheimen en praktische hardening-tools.",
- priv1:"Alle analyse draait lokaal in je browser", priv2:"Er wordt niets naar een server geüpload", priv3:"Nul cookies", priv4:"Nul trackers", priv5:"Nul externe CDN's",
+ heroLead:"CyberShield AI is een defensieve security-toolkit die volledig in je browser draait: een lokale defensieve assistent, phishinganalyse, controle van security-headers, e-mailauthenticatie, loganalyse, secrets-scanning (API-sleutels, tokens) en praktische hardening-tools.",
+ priv1:"Lokale verwerking op je apparaat", priv2:"Werkt offline — geen data verstuurd", priv3:"Geen telemetrie of trackers", priv4:"Nul cookies", priv5:"Nul externe CDN's",
  ctaAssistant:"Vraag de defensieve assistent", ctaPhishing:"Controleer een verdachte link", ctaChecklist:"Start de hardening-checklist",
  navCore:"Kerntools", navExtra:"Meer tools",
- tab_assistant:"Assistent", tab_phishing:"Phishing", tab_headers:"Headers", tab_email:"E-mail", tab_logs:"Logs", tab_secrets:"Geheimen", tab_sectxt:"security.txt", tab_toolkit:"Generator & Hash", tab_checklist:"Hardening-checklist", tab_playbook:"Incident-playbook", tab_guides:"Gidsen", tab_about:"Over",
+ tab_assistant:"Assistent", tab_phishing:"Phishing", tab_headers:"Headers", tab_email:"E-mail", tab_logs:"Logs", tab_secrets:"Secrets", tab_sectxt:"security.txt", tab_toolkit:"Generator & Hash", tab_checklist:"Hardening-checklist", tab_playbook:"Incident-playbook", tab_guides:"Gidsen", tab_about:"Over",
  gdpr:"GDPR/AVG art. 5 & 25 · geen persoonsgegevens verlaten deze browser",
+ offlineNote:"Werkt offline: na de eerste keer laden draait elke controle vanuit de lokale cache op je apparaat; geen enkele controle in deze app heeft netwerk nodig. Headers van een live site ophalen kan alleen via de CLI, op jouw expliciete commando.",
  footNote:"Elke tool draait lokaal in je browser. Nul cookies, nul trackers, en er wordt niets ergens naartoe gestuurd.",
  copied:"Gekopieerd naar klembord ✓", copyFail:"Automatisch kopiëren mislukt — kopieer handmatig", copy:"Kopieer",
  analyze:"Analyseer", clear:"Wis", sampleBad:"Probeer een gevaarlijk voorbeeld", sampleGood:"Probeer een veilig voorbeeld", sample:"Laad voorbeeld",
  emptyInput:"Plak eerst iets en druk dan op Analyseer — of probeer een kant-en-klaar voorbeeld.",
- howScore:"Hoe wordt deze score berekend?", nextSteps:"Praktische vervolgstappen", findings:"Bevindingen", scoreOf:"/ 100",
- sev_CRITICAL:"KRITIEK", sev_HIGH:"HOOG", sev_MEDIUM:"GEMIDDELD", sev_LOW:"LAAG", sev_INFO:"INFO",
+ howScore:"Hoe wordt deze indicatie berekend? (verklaarbare score)", nextSteps:"Praktische vervolgstappen", findings:"Bevindingen", scoreOf:"/ 100",
+ sev_CRITICAL:"KRITIEK", sev_HIGH:"HOOG", sev_MEDIUM:"GEMIDDELD", sev_LOW:"LAAG", sev_MINIMAL:"MINIMAAL", sev_INFO:"INFO",
  asTitle:"Defensieve AI-assistent", asSub:"Vraag over hardening, phishing-triage, incidentrespons en veilig programmeren. Antwoorden worden lokaal in je browser gegenereerd.",
  asNotice:"Alle analyse draait in deze browser. Er wordt niets geüpload. Nul cookies, nul trackers, nul externe CDN's.",
- asHonest:"Een lokale, regelgebaseerde assistent met ingebouwde kennis — geen cloud-AI-model, en je vragen worden nergens naartoe gestuurd.",
+ asHonest:"Een lokale, regelgebaseerde/heuristische assistent met verklaarbare score — geen ML-model. Een lokale, regelgebaseerde assistent met ingebouwde kennis — geen cloud-AI-model, en je vragen worden nergens naartoe gestuurd.",
  asWelcome:"Welkom. Ik ben een lokale, regelgebaseerde defensieve assistent. Vraag me over wachtwoorden & MFA, phishing, wifi/router-hardening thuis, back-ups, incidentrespons of veilig programmeren. Ik geef alleen defensief advies en weiger hack- en malwareverzoeken.",
  asLabel:"Je defensieve vraag", asPh:"Voorbeeld: Hoe beveilig ik mijn wifi thuis?", asSend:"Verstuur", asClear:"Wis gesprek", asYou:"Jij", asBot:"Defensieve assistent",
  asTopics:"Voorgestelde onderwerpen",
- phTitle:"Phishing- & verdachte-URL-analyzer", phSub:"Plak een verdachte e-mail, tekst of URL. Deze wordt lokaal geanalyseerd op bekende phishing-indicatoren.",
+ phTitle:"Phishing-indicatie (0–100)", phSub:"Plak een verdachte e-mail, tekst of URL. Lokale verwerking op je apparaat — geen data verstuurd. Een verklaarbare inschatting, geen definitief oordeel.",
  phLabel:"Verdachte tekst of URL", phPh:"Plak hier het verdachte bericht of de URL…",
  phHow:"Punten komen van taalonafhankelijke signalen: ruw IP-adres, punycode, plain HTTP, @-teken, veel subdomeinen, verdachte TLD's, merkimmitatie, urgentietaal (altijd gecontroleerd in Engels, Arabisch en Nederlands) en verzoeken om inloggegevens. Dezelfde invoer krijgt altijd dezelfde score, ongeacht de interfacetaal.",
  phVerdictBad:"Dit lijkt phishing — klik niet en voer geen gegevens in.", phVerdictMid:"Zorgwekkende indicatoren — verifieer de afzender via een ander kanaal voordat je iets doet.", phVerdictGood:"Geen duidelijke phishing-indicatoren, maar blijf alert en controleer altijd het domein.",
- hdTitle:"Security-headers-analyzer", hdSub:"Plak de HTTP-responseheaders van je site; wij controleren 8 essentiële security-headers en geven kant-en-klare fix-snippets.",
+ hdTitle:"Security headers", hdSub:"Plak de HTTP-responseheaders van je site; wij beoordelen security headers met gedocumenteerde weging en geven kant-en-klare fixes.",
  hdLabel:"Responseheaders", hdPh:"Content-Security-Policy: default-src 'self'\nStrict-Transport-Security: max-age=31536000\n…",
- hdHow:"Elke van de 8 headers is 12,5 punten waard. Cijfers: A vanaf 90, B vanaf 75, C vanaf 60, D vanaf 40, F daaronder. Een CSP frame-ancestors-directive telt in plaats van X-Frame-Options.",
+ hdHow:"Gewogen score, identiek aan de CLI: CSP 25, HSTS 20, X-Content-Type-Options 15, framing 15, Referrer-Policy 10, Permissions-Policy 10, cross-origin-isolatiebonus 5. Cijfers: A vanaf 90, B vanaf 75, C vanaf 60, D vanaf 40, F daaronder.",
  hdGrade:"Cijfer", hdPresent:"Aanwezig", hdMissing:"Ontbreekt", hdFix:"Kant-en-klare fix-snippets",
- emTitle:"E-mailauthenticatie-analyzer", emSub:"Plak e-mailheaders (of Authentication-Results) om SPF, DKIM, DMARC en domeinalignment te controleren.",
+ emTitle:"E-mailverificatie (SPF / DKIM / DMARC)", emSub:"Plak e-mailheaders (of Authentication-Results) voor SPF / DKIM / DMARC-controles en domeinalignment — geen live DNS-opvraging.",
  emLabel:"E-mailheaders", emPh:"From: …\nReturn-Path: …\nAuthentication-Results: spf=fail dkim=none dmarc=fail …",
  emHow:"We lezen de SPF/DKIM/DMARC-resultaten in de headers en vergelijken het From-domein met Return-Path en Reply-To. Authenticatiefalen of domeinmismatch is een sterke spoofing-indicator.",
- lgTitle:"Log-analyzer", lgSub:"Plak logregels (server, auth, firewall) en wij classificeren gebeurtenissen met MITRE ATT&CK-tags.",
+ lgTitle:"Loganalyse & MITRE ATT&CK-koppelingen", lgSub:"Plak logregels (server, auth, firewall) en wij classificeren gebeurtenissen met waarschijnlijke MITRE ATT&CK-koppelingen.",
  lgLabel:"Logregels", lgPh:"Plak hier logregels, één gebeurtenis per regel…",
  lgHow:"Elke regel wordt gematcht met bekende patronen: herhaalde mislukte logins (T1110), succes na mislukkingen (T1078), accountaanmaak (T1136), verdachte PowerShell (T1059.001), uitschakelen van verdediging (T1562.001), grote datatransfer (T1041) en meer.",
  lgEvents:"geclassificeerde gebeurtenissen", lgNone:"Geen bekende patronen gevonden in deze regels. Probeer het voorbeeld of plak auth-/systeemlogs.",
- scTitle:"Scanner voor gelekte geheimen & wachtwoordsterkte", scSub:"Plak code, configuratie of tekst om te scannen op blootgestelde sleutels en geheimen. Elk geheim wordt deels gemaskeerd en verlaat je browser nooit.",
+ scTitle:"Secrets-scanner & wachtwoordsterkte", scSub:"Plak code, configuratie of tekst om te scannen op blootgestelde secrets (API-sleutels, tokens, wachtwoorden). Resultaten worden deels gemaskeerd en verlaten je apparaat nooit.",
  scLabel:"Te scannen tekst", scPh:"Plak hier code of tekst…",
  scHow:"We zoeken naar bekende patronen: AWS-, GitHub-, Stripe-, Google- en Slack-sleutels, JWT's, privésleutels en hardcoded wachtwoorden. Elk geheim in code of logs moet als blootgesteld worden beschouwd en direct worden geroteerd.",
- scClean:"Geen bekende geheimpatronen gevonden in deze tekst. Let op: geen bevindingen garandeert niet dat er geen enkel geheim in zit.",
+ scClean:"Geen indicatoren van bekende gevoelige-data-patronen gevonden in deze tekst. Let op: geen bevindingen garandeert niet dat er geen enkel geheim in zit.",
  pwTitle:"Wachtwoordsterkte controleren", pwLabel:"Wachtwoord (verlaat je browser nooit)", pwPh:"Typ een wachtwoord om het lokaal te controleren…",
  show:"Toon", hide:"Verberg", pwEntropy:"Geschatte entropie", pwBits:"bits",
  pwHow:"Entropie wordt geschat op basis van lengte en tekensetgrootte, met aftrek voor herhaalde/opeenvolgende patronen en veelvoorkomende woorden. 60+ bits is goed; 80+ bits is uitstekend voor een wachtwoordzin.",
@@ -207,7 +210,7 @@ nl:{
  pbReset:"Stappen resetten",
  gdTitle:"Beknopte defensieve gidsen", gdSub:"Een snelle referentie voor dagelijkse bescherming — tik op een gids om deze te openen.",
  abTitle:"Over CyberShield AI", abSub:"Volledig lokale defensieve tools, privacy by design.",
- abPrivacyT:"Privacy by design", abPrivacy:"Alle analyse draait in je browser. Geen servers, geen accounts, geen cookies, geen trackers, geen externe bibliotheken. Je kunt deze pagina opslaan en offline gebruiken. Wat je hier plakt — wachtwoorden, logs, geheimen — verlaat je apparaat nooit.",
+ abPrivacyT:"Privacy by design", abPrivacy:"Alle analyse draait in je browser. Geen servers, geen accounts, geen cookies, geen trackers, geen externe bibliotheken. Je kunt deze pagina opslaan en offline gebruiken. Wat je hier plakt — wachtwoorden, logs, secrets — verlaat je apparaat nooit.",
  abStdT:"Standaarden & referenties", abStd:"Het advies volgt gevestigde praktijk van OWASP, MITRE ATT&CK, NIST CSF 2.0, CIS Controls v8 en RFC 9116.",
  abAccT:"Toegankelijkheid", abAcc:"Drie talen (Arabisch met volledige RTL, Engels, Nederlands), toetsenbordnavigatie, tab-rollen voor schermlezers, hoog contrast en een skip-to-content-link.",
  abLicT:"Licentie & disclaimer", abLic:"Open source onder de MIT-licentie, door Aseel Al-Rusabi (Gouda, Nederland). Resultaten zijn educatief advies, geen vervanging voor een professionele security-audit. De assistent is een lokale regelgebaseerde kennisbank en geeft alleen defensief advies.",
@@ -226,7 +229,7 @@ var KB = [
 {id:"mfa", kw:["mfa","2fa","password","passphrase","authenticator","كلمة المرور","كلمات المرور","المصادقة الثنائية","التحقق بخطوتين","wachtwoord","tweestapsverificatie","authenticatie"],
  ar:{t:"كلمات المرور والمصادقة الثنائية (MFA)",b:["استخدم عبارة مرور طويلة فريدة لكل حساب (16 حرفاً فأكثر) واحفظها في مدير كلمات مرور موثوق.","فعّل المصادقة الثنائية في كل مكان، وفضّل مفاتيح المرور (Passkeys) أو تطبيق مصادقة على رسائل SMS.","احفظ رموز الاسترداد في مكان آمن غير متصل بالإنترنت.","لا تعيد استخدام كلمة المرور نفسها أبداً؛ تسريب واحد يفتح كل حساباتك (Credential Stuffing).","راجع جلسات تسجيل الدخول والأجهزة المرتبطة بحساباتك المهمة كل بضعة أشهر.","جرّب مولّد كلمات المرور وفحص القوة في تبويبَي «الأسرار» و«مولّدات وتجزئة» هنا."]},
  en:{t:"Passwords & MFA",b:["Use a long, unique passphrase per account (16+ characters) stored in a reputable password manager.","Enable MFA everywhere; prefer passkeys or an authenticator app over SMS codes.","Store recovery codes somewhere safe and offline.","Never reuse passwords — one leak unlocks every account (credential stuffing).","Review active sessions and linked devices on important accounts every few months.","Try the password generator and strength check in the Secrets and Generator & Hash tabs here."]},
- nl:{t:"Wachtwoorden & MFA",b:["Gebruik per account een lange, unieke wachtwoordzin (16+ tekens) in een betrouwbare wachtwoordmanager.","Schakel MFA overal in; geef de voorkeur aan passkeys of een authenticator-app boven sms-codes.","Bewaar herstelcodes op een veilige, offline plek.","Hergebruik wachtwoorden nooit — één lek opent al je accounts (credential stuffing).","Controleer actieve sessies en gekoppelde apparaten van belangrijke accounts om de paar maanden.","Probeer de wachtwoordgenerator en sterktecontrole in de tabs Geheimen en Generator & Hash hier."]}},
+ nl:{t:"Wachtwoorden & MFA",b:["Gebruik per account een lange, unieke wachtwoordzin (16+ tekens) in een betrouwbare wachtwoordmanager.","Schakel MFA overal in; geef de voorkeur aan passkeys of een authenticator-app boven sms-codes.","Bewaar herstelcodes op een veilige, offline plek.","Hergebruik wachtwoorden nooit — één lek opent al je accounts (credential stuffing).","Controleer actieve sessies en gekoppelde apparaten van belangrijke accounts om de paar maanden.","Probeer de wachtwoordgenerator en sterktecontrole in de tabs Secrets en Generator & Hash hier."]}},
 {id:"phishing", kw:["phishing","تصيّد","تصيد","رسالة مشبوهة","رابط مشبوه","احتيال","fraude","verdachte e-mail","verdachte link"],
  ar:{t:"فرز رسائل التصيّد",b:["تحقق من نطاق المرسل حرفاً بحرف؛ الانتحال يستخدم نطاقات مشابهة بصرياً أو Punycode.","مرّر المؤشر فوق الرابط (دون نقر) وقارن الوجهة الحقيقية بالنص الظاهر.","علامات خطر: استعجال وتهديد، طلب كلمة مرور أو رمز تحقق، مرفقات غير متوقعة، أخطاء لغوية.","لا تستخدم أرقام الهاتف أو الروابط داخل الرسالة؛ تواصل مع الجهة عبر موقعها الرسمي.","أبلغ عن الرسالة كتصيّد في بريدك ثم احذفها.","الصق النص أو الرابط في تبويب «التصيّد» هنا لتحليل فوري محلي."]},
  en:{t:"Phishing triage",b:["Check the sender domain character by character; spoofing uses lookalike or punycode domains.","Hover over links (without clicking) and compare the real destination with the visible text.","Red flags: urgency and threats, requests for passwords or codes, unexpected attachments, poor language.","Never use phone numbers or links from the message; contact the organization via its official site.","Report the message as phishing in your mail app, then delete it.","Paste the text or URL into the Phishing tab here for instant local analysis."]},
@@ -258,7 +261,7 @@ var KB = [
 {id:"securecoding", kw:["secure coding","owasp","xss","sql injection","برمجة آمنة","ثغرات الويب","veilig programmeren","kwetsbaarheden"],
  ar:{t:"أساسيات البرمجة الآمنة (OWASP)",b:["تحقق من كل مدخلات المستخدم في الخادم، واعتبرها غير موثوقة دائماً.","استخدم الاستعلامات المُعامَلة (Parameterized Queries) لمنع حقن SQL.","رمّز المخرجات لمنع XSS، وطبّق سياسة CSP صارمة.","خزّن كلمات المرور بـ Argon2id أو bcrypt مع ملح، لا بـ SHA وحده.","لا تضع أسراراً في الكود؛ استخدم متغيرات بيئة ومدير أسرار، ودوّر أي سر تسرّب.","فعّل ترويسات الأمان (CSP وHSTS وغيرها) — افحصها في تبويب «الترويسات» هنا.","حدّث المكتبات والتبعيات وراقب تنبيهات الثغرات فيها."]},
  en:{t:"Secure coding basics (OWASP)",b:["Validate all user input on the server; always treat it as untrusted.","Use parameterized queries to prevent SQL injection.","Encode output to prevent XSS and enforce a strict CSP.","Hash passwords with Argon2id or bcrypt plus salt — never plain SHA.","Keep secrets out of code; use environment variables and a secrets manager, and rotate anything leaked.","Enable security headers (CSP, HSTS, …) — check them in the Headers tab here.","Keep libraries and dependencies updated and watch their vulnerability alerts."]},
- nl:{t:"Basis van veilig programmeren (OWASP)",b:["Valideer alle gebruikersinvoer op de server; beschouw deze altijd als onbetrouwbaar.","Gebruik geparametriseerde queries om SQL-injectie te voorkomen.","Encodeer output om XSS te voorkomen en handhaaf een strikte CSP.","Hash wachtwoorden met Argon2id of bcrypt plus salt — nooit plain SHA.","Houd geheimen uit code; gebruik omgevingsvariabelen en een secrets manager, en roteer alles wat lekt.","Schakel security-headers in (CSP, HSTS, …) — controleer ze in de tab Headers hier.","Houd bibliotheken en dependencies up-to-date en volg hun kwetsbaarheidsmeldingen."]}},
+ nl:{t:"Basis van veilig programmeren (OWASP)",b:["Valideer alle gebruikersinvoer op de server; beschouw deze altijd als onbetrouwbaar.","Gebruik geparametriseerde queries om SQL-injectie te voorkomen.","Encodeer output om XSS te voorkomen en handhaaf een strikte CSP.","Hash wachtwoorden met Argon2id of bcrypt plus salt — nooit plain SHA.","Houd secrets uit code; gebruik omgevingsvariabelen en een secrets manager, en roteer alles wat lekt.","Schakel security-headers in (CSP, HSTS, …) — controleer ze in de tab Headers hier.","Houd bibliotheken en dependencies up-to-date en volg hun kwetsbaarheidsmeldingen."]}},
 {id:"linux", kw:["linux","ssh","لينكس","خادم لينكس"],
  ar:{t:"قائمة تحصين لينكس",b:["حدّث الحزم بانتظام وفعّل التحديثات الأمنية التلقائية.","عطّل دخول root عبر SSH واستخدم مفاتيح بدل كلمات المرور، مع Fail2ban.","فعّل جداراً نارياً (ufw/nftables) واسمح فقط بالمنافذ اللازمة.","طبّق أقل صلاحيات: حسابات خدمة منفصلة وsudo محدود.","فعّل SELinux أو AppArmor وراجع السجلات دورياً.","انسخ الإعدادات والبيانات احتياطياً خارج الخادم واختبر الاستعادة."]},
  en:{t:"Linux hardening checklist",b:["Patch packages regularly and enable automatic security updates.","Disable root SSH login, use keys instead of passwords, and add Fail2ban.","Enable a firewall (ufw/nftables) and allow only required ports.","Apply least privilege: separate service accounts and limited sudo.","Enable SELinux or AppArmor and review logs regularly.","Back up config and data off-server and test restores."]},
@@ -337,7 +340,7 @@ function panelsHTML(){
  /* ---- Assistant ---- */
  +'<section class="panel" role="tabpanel" id="panel-assistant" aria-labelledby="tab-assistant">'
  +'<h3 data-i18n="asTitle"></h3><p class="sub" data-i18n="asSub"></p>'
- +'<p class="notice"><span data-i18n="asNotice"></span><br><span data-i18n="asHonest"></span></p>'
+ +'<p class="notice"><span data-i18n="asNotice"></span><br><span data-i18n="asHonest"></span><br><span data-i18n="offlineNote"></span></p>'
  +'<p class="field-label" style="margin-top:0" data-i18n="asTopics"></p><div class="chips" id="asChips"></div>'
  +'<div class="chat-log" id="chatLog" aria-live="polite"></div>'
  +'<label class="field-label" for="asInput" data-i18n="asLabel"></label>'
@@ -532,13 +535,14 @@ function copyText(text){
 }
 function ringHTML(score,color){
   var r=44, c=2*Math.PI*r, off=c*(1-Math.max(0,Math.min(100,score))/100);
-  return '<div class="ring"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">'
+  var aria=L3("المؤشر "+Math.round(score)+" من 100","Score "+Math.round(score)+" of 100","Score "+Math.round(score)+" van 100");
+  return '<div class="ring" role="img" aria-label="'+esc(aria)+'"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">'
    +'<circle class="ring-bg" cx="52" cy="52" r="'+r+'" fill="none" stroke-width="9"/>'
    +'<circle class="ring-fg" cx="52" cy="52" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'
    +'<div class="ring-num"><div>'+Math.round(score)+'<small>'+esc(T("scoreOf"))+'</small></div></div></div>';
 }
-function sevOf(score){ return score>=75?"CRITICAL":score>=50?"HIGH":score>=25?"MEDIUM":"LOW"; }
-function sevColor(sev){ return {CRITICAL:"#f87171",HIGH:"#fb923c",MEDIUM:"#fbbf24",LOW:"#34d399",INFO:"#60a5fa"}[sev]; }
+function sevOf(score){ return score>=75?"CRITICAL":score>=50?"HIGH":score>=25?"MEDIUM":score>=10?"LOW":"MINIMAL"; }
+function sevColor(sev){ return {CRITICAL:"#f87171",HIGH:"#fb923c",MEDIUM:"#fbbf24",LOW:"#34d399",MINIMAL:"#34d399",INFO:"#60a5fa"}[sev]; }
 function findingsHTML(findings){
   if(!findings.length) return "";
   return '<ul class="findings">'+findings.map(function(f){
@@ -596,55 +600,82 @@ function initAssistant(){
 }
 
 /* ================= Phishing (deterministic, language-independent scoring) ================= */
-var URGENCY = ["urgent","immediately","act now","verify now","account suspended","will be closed","final notice","within 24 hours","unusual activity","confirm your identity","عاجل","فوراً","فورا","سيتم إغلاق","سيتم اغلاق","تحقق الآن","تحقق الان","نشاط غير معتاد","إشعار أخير","خلال 24 ساعة","dringend","onmiddellijk","account geblokkeerd","verifieer nu","laatste waarschuwing","binnen 24 uur","ongebruikelijke activiteit"];
+/* PARITY-BEGIN: phishing — weights/conditions mirror lib/phishing.js exactly (v1.0.4).
+   test/parity.test.js extracts this block and asserts UI score === CLI score. */
+var URGENCY = ["urgent","immediately","act now","verify your account","account suspended","account will be closed","unusual activity","confirm your identity","password expires","limited time","final notice","click here","update your payment","security alert","locked","suspended","عاجل","فوراً","فورا","تحقق من حسابك","تم تعليق حسابك","سيتم إغلاق حسابك","نشاط غير معتاد","أكد هويتك","انقر هنا","تنبيه أمني","انتهت صلاحية","dringend","onmiddellijk","verifieer uw account","account geblokkeerd","rekening geblokkeerd","ongebruikelijke activiteit","bevestig uw identiteit","klik hier","laatste waarschuwing","uw pas wordt geblokkeerd","verify now","will be closed","within 24 hours","تحقق الآن","تحقق الان","سيتم إغلاق","سيتم اغلاق","إشعار أخير","خلال 24 ساعة","verifieer nu","binnen 24 uur"];
 var CRED_REQ = ["enter your password","confirm your password","login credentials","verification code","one-time code","card number","أدخل كلمة المرور","ادخل كلمة المرور","رمز التحقق","بيانات البطاقة","voer uw wachtwoord in","verificatiecode","kaartnummer"];
-var BRANDS = ["paypal","apple","microsoft","google","amazon","netflix","facebook","instagram","whatsapp","bank","ing","abnamro","rabobank","belastingdienst","digid","gov","أبل","مايكروسوفت","جوجل","أمازون","نتفليكس","واتساب"];
-var BAD_TLD = [".zip",".mov",".top",".xyz",".click",".loan",".work",".gq",".tk",".ml",".cf",".buzz",".rest",".icu",".monster"];
+var BRANDS = [
+ {name:"paypal",domains:["paypal.com","paypal.nl"]},{name:"microsoft",domains:["microsoft.com","live.com","outlook.com","office.com"]},
+ {name:"apple",domains:["apple.com","icloud.com"]},{name:"amazon",domains:["amazon.com","amazon.nl","amazon.de"]},
+ {name:"google",domains:["google.com","google.nl","gmail.com"]},{name:"netflix",domains:["netflix.com"]},
+ {name:"ing",domains:["ing.nl"]},{name:"abnamro",domains:["abnamro.nl"]},{name:"rabobank",domains:["rabobank.nl"]},
+ {name:"belastingdienst",domains:["belastingdienst.nl"]},{name:"digid",domains:["digid.nl"]},
+ {name:"postnl",domains:["postnl.nl"]},{name:"bunq",domains:["bunq.com"]},
+ {name:"facebook",domains:["facebook.com"]},{name:"instagram",domains:["instagram.com"]},{name:"whatsapp",domains:["whatsapp.com"]}
+];
+var BAD_TLD = ["zip","mov","xyz","top","click","link","gq","tk","ml","cf","ga","work","support","online","site","fun","icu","buzz","rest","quest"];
+var CRED_WORDS = ["login","signin","sign-in","verify","secure","account","password","wallet","recover","auth","update"];
+function extractUrlsUI(text){
+  var matches = String(text).match(/https?:\/\/[^\s<>"')\]]+/gi) || [];
+  var bare = String(text).match(/\b(?:[a-z0-9-]+\.)+(?:com|nl|net|org|io|xyz|top|click|zip|info|online|site)\b(?:\/[^\s<>"')\]]*)?/gi) || [];
+  var all = matches.slice();
+  bare.forEach(function(b){ if(!all.some(function(u){return u.indexOf(b)>-1;})) all.push(b); });
+  return all.filter(function(u,i){ return all.indexOf(u)===i; });
+}
 function analyzePhishing(text){
   var findings=[], score=0;
-  var lower=text.toLowerCase();
-  var urls = text.match(/https?:\/\/[^\s<>"']+/gi) || [];
-  var bareHosts = text.match(/\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|info|xyz|top|click|zip|mov|tk|gq|ml|cf|buzz|icu|rest|work|loan|online|site|live|app|co|nl|de|uk)\b(?:\/[^\s<>"']*)?/gi) || [];
-  var allUrls = urls.slice();
-  bareHosts.forEach(function(h){ if(!urls.some(function(u){return u.toLowerCase().indexOf(h.toLowerCase())>-1;})) allUrls.push("http://"+h); });
+  var lower=String(text).toLowerCase();
+  var urls=extractUrlsUI(text);
   function add(points,level,ar,en,nl,descAr,descEn,descNl){
     score+=points;
-    findings.push({level:level,title:L3(ar,en,nl),desc:L3(descAr||"",descEn||"",descNl||"")});
+    findings.push({level:level,points:points,title:L3(ar,en,nl),desc:L3(descAr||"",descEn||"",descNl||"")});
   }
-  var seen={};
-  allUrls.forEach(function(u){
-    var host="", proto="";
-    try{ var parsed=new URL(u); host=parsed.hostname.toLowerCase(); proto=parsed.protocol; }catch(e){ host=u.toLowerCase(); }
-    function once(key,fn){ if(!seen[key]){ seen[key]=1; fn(); } }
-    if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) once("ip",function(){ add(30,"red","رابط يستخدم عنوان IP خاماً","URL uses a raw IP address","URL gebruikt een ruw IP-adres","الخدمات الشرعية تستخدم أسماء نطاقات، لا عناوين IP مباشرة.","Legitimate services use domain names, not bare IP addresses.","Legitieme diensten gebruiken domeinnamen, geen kale IP-adressen."); });
-    if(host.indexOf("xn--")>-1) once("puny",function(){ add(25,"red","نطاق Punycode (احتمال انتحال بصري)","Punycode domain (possible visual spoofing)","Punycode-domein (mogelijke visuele spoofing)","ترميز xn-- قد يخفي أحرفاً تشبه علامة تجارية معروفة.","xn-- encoding can hide characters that imitate a well-known brand.","xn-- codering kan tekens verbergen die een bekend merk imiteren."); });
-    if(proto==="http:") once("http",function(){ add(15,"orange","اتصال HTTP غير مشفّر","Unencrypted HTTP connection","Onversleutelde HTTP-verbinding","أي بيانات تُدخلها قد تُقرأ أثناء النقل.","Anything you enter could be read in transit.","Alles wat je invoert kan onderweg worden gelezen."); });
-    if(u.indexOf("@")>-1 && u.indexOf("@")<u.indexOf(host)) once("at",function(){ add(25,"red","علامة @ في الرابط تخفي الوجهة الحقيقية","@ sign in URL hides the real destination","@-teken in URL verbergt de echte bestemming","المتصفح يذهب إلى ما بعد @، لا إلى الاسم الظاهر قبلها.","Browsers go to what follows the @, not the name shown before it.","Browsers gaan naar wat na de @ komt, niet de naam ervoor."); });
-    var parts=host.split(".").filter(Boolean);
-    if(parts.length>=4) once("sub",function(){ add(15,"orange","نطاقات فرعية كثيرة ("+parts.length+")","Many subdomains ("+parts.length+")","Veel subdomeinen ("+parts.length+")","حيلة شائعة لجعل الرابط يبدو تابعاً لجهة موثوقة.","A common trick to make a link look like it belongs to a trusted party.","Een veelgebruikte truc om een link betrouwbaar te laten lijken."); });
-    if(BAD_TLD.some(function(t){return host.endsWith(t);})) once("tld",function(){ add(15,"orange","امتداد نطاق عالي المخاطر","High-risk domain extension","Hoog-risico domeinextensie","امتدادات رخيصة تُستخدم بكثرة في حملات التصيّد.","Cheap extensions heavily abused in phishing campaigns.","Goedkope extensies die veel worden misbruikt bij phishing."); });
-    if(u.length>90) once("len",function(){ add(10,"amber","رابط طويل جداً","Very long URL","Zeer lange URL","الطول المفرط يخفي الوجهة الحقيقية غالباً.","Excessive length often hides the real destination.","Overmatige lengte verbergt vaak de echte bestemming."); });
-    if(/(bit\.ly|tinyurl|t\.co|goo\.gl|rb\.gy|cutt\.ly|shorturl)/.test(host)) once("short",function(){ add(12,"amber","رابط مختصر يخفي الوجهة","Shortened URL hides destination","Verkorte URL verbergt bestemming","لا يمكنك معرفة أين يذهب الرابط قبل النقر.","You cannot see where the link goes before clicking.","Je kunt niet zien waar de link heen gaat voor je klikt."); });
-    BRANDS.forEach(function(b){
-      var bl=b.toLowerCase();
-      if(/^[a-z]+$/.test(bl) && host.indexOf(bl)>-1 && !host.endsWith(bl+".com") && !host.endsWith(bl+".nl") && !host.endsWith(bl+".org") && host!==bl+".com"){
-        once("brand"+bl,function(){ add(25,"red","انتحال محتمل لعلامة «"+b+"» في النطاق","Possible brand impersonation: "+b+" in domain","Mogelijke merkimmitatie: "+b+" in domein","اسم العلامة داخل نطاق لا يعود لها مؤشر تصيّد كلاسيكي.","A brand name inside a domain it does not own is a classic phishing sign.","Een merknaam in een domein dat niet van dat merk is, is een klassiek phishing-teken."); });
+  if(!urls.length) findings.push({level:"green",points:0,title:L3("لا رابط في النص — التقييم على الصياغة فقط","No URL found in the text; scoring is based on wording only.","Geen URL gevonden; score is alleen op formulering gebaseerd."),desc:""});
+  urls.forEach(function(raw){
+    var url=null;
+    try{ url=new URL(/^https?:\/\//i.test(raw)?raw:"http://"+raw); }catch(e){}
+    if(!url){ add(10,"amber","تعذّر تحليل رابط","Could not parse URL: "+raw,"Kon URL niet parsen: "+raw,"","",""); return; }
+    var host=url.hostname.toLowerCase();
+    var isIp=/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.indexOf(":")>-1;
+    if(isIp) add(30,"red","رابط يستخدم عنوان IP خاماً","URL uses a raw IP address ("+host+")","URL gebruikt een ruw IP-adres ("+host+")","الخدمات الشرعية تستخدم أسماء نطاقات، لا عناوين IP مباشرة.","Legitimate services use domain names, not bare IP addresses.","Legitieme diensten gebruiken domeinnamen, geen kale IP-adressen.");
+    if(host.indexOf("xn--")>-1) add(25,"red","نطاق Punycode (احتمال انتحال بصري)","Punycode domain ("+host+") can imitate a trusted brand","Punycode-domein ("+host+") kan een vertrouwd merk imiteren","ترميز xn-- قد يخفي أحرفاً تشبه علامة تجارية معروفة.","xn-- encoding can hide characters that imitate a well-known brand.","xn-- codering kan tekens verbergen die een bekend merk imiteren.");
+    if(raw.indexOf("@")>-1) add(20,"red","علامة @ في الرابط تخفي الوجهة الحقيقية","@ sign in URL hides the real destination","@-teken in URL verbergt de echte bestemming","المتصفح يذهب إلى ما بعد @، لا إلى الاسم الظاهر قبلها.","Browsers go to what follows the @, not the name shown before it.","Browsers gaan naar wat na de @ komt, niet de naam ervoor.");
+    if(url.protocol==="http:") add(15,"orange","اتصال HTTP غير مشفّر","Unencrypted HTTP connection","Onversleutelde HTTP-verbinding","أي بيانات تُدخلها قد تُقرأ أثناء النقل.","Anything you enter could be read in transit.","Alles wat je invoert kan onderweg worden gelezen.");
+    var labels=host.split(".").filter(Boolean), tld=labels[labels.length-1];
+    if(!isIp && labels.length>=5) add(15,"orange","نطاقات فرعية كثيرة ("+(labels.length-2)+")","Host "+host+" has "+(labels.length-2)+" subdomains","Host "+host+" heeft "+(labels.length-2)+" subdomeinen","حيلة شائعة لجعل الرابط يبدو تابعاً لجهة موثوقة.","A common obfuscation trick.","Een veelgebruikte verhullingstruc.");
+    else if(!isIp && labels.length===4) add(8,"amber","نطاقات فرعية متعددة","Host "+host+" has several subdomains","Host "+host+" heeft meerdere subdomeinen","تحقق من النطاق القابل للتسجيل بعناية.","Check the registrable domain carefully.","Controleer het registreerbare domein zorgvuldig.");
+    if(BAD_TLD.indexOf(tld)>-1) add(12,"orange","امتداد نطاق عالي المخاطر (."+tld+")","Top-level domain ."+tld+" is frequently abused for phishing","Topleveldomein ."+tld+" wordt vaak misbruikt voor phishing","امتدادات رخيصة تُستخدم بكثرة في حملات التصيّد.","Cheap extensions heavily abused in phishing campaigns.","Goedkope extensies die veel worden misbruikt bij phishing.");
+    if((host.match(/-/g)||[]).length>=3) add(8,"amber","شرطات كثيرة في اسم النطاق","Host "+host+" contains many hyphens","Host "+host+" bevat veel koppeltekens","نمط شائع في النطاقات المقلِّدة.","Typical of lookalike domains.","Typisch voor lookalike-domeinen.");
+    if(raw.length>90) add(8,"amber","رابط طويل جداً ("+raw.length+" حرفاً)","URL is unusually long ("+raw.length+" characters)","URL is ongewoon lang ("+raw.length+" tekens)","الطول المفرط يخفي الوجهة الحقيقية غالباً.","Excessive length often hides the real destination.","Overmatige lengte verbergt vaak de echte bestemming.");
+    var enc=(url.pathname.match(/%[0-9a-f]{2}/gi)||[]).length;
+    if(/%[0-9a-f]{2}/i.test(url.pathname) && enc>=3) add(8,"amber","مسار رابط مرمّز بكثافة","URL path is heavily percent-encoded","URL-pad is zwaar percent-gecodeerd","الترميز قد يخفي الوجهة الحقيقية.","Encoding can hide the real target.","Codering kan het echte doel verbergen.");
+    /* brand impersonation counted ONCE per URL, however many brand words match */
+    for(var i=0;i<BRANDS.length;i++){
+      var brand=BRANDS[i], registrable=labels.slice(-2).join("."), squashed=host.replace(/[-.]/g,"");
+      if(squashed.indexOf(brand.name)>-1 && brand.domains.indexOf(registrable)===-1){
+        add(30,"red","انتحال محتمل لعلامة «"+brand.name+"» في النطاق","Possible brand impersonation: "+brand.name+" in domain","Mogelijke merkimmitatie: "+brand.name+" in domein","اسم العلامة داخل نطاق لا يعود لها مؤشر تصيّد كلاسيكي.","A brand name inside a domain it does not own is a classic phishing sign.","Een merknaam in een domein dat niet van dat merk is, is een klassiek phishing-teken.");
+        break;
       }
-    });
-    if(/login|signin|verify|secure|account|update|confirm|wallet|banking/.test(host)) once("kw",function(){ add(10,"amber","كلمات حساسة في اسم النطاق","Sensitive keywords in domain name","Gevoelige trefwoorden in domeinnaam","كلمات مثل login وverify في النطاق نفسه تستدعي الحذر.","Words like login/verify inside the domain itself call for caution.","Woorden als login/verify in het domein zelf vragen om voorzichtigheid."); });
+    }
+    var pathWords=CRED_WORDS.filter(function(w){ return (host+url.pathname).toLowerCase().indexOf(w)>-1; });
+    if(pathWords.length>=2) add(10,"amber","كلمات حساسة في الرابط ("+pathWords.join(", ")+")","URL contains credential-related words ("+pathWords.join(", ")+")","URL bevat inlog-gerelateerde woorden ("+pathWords.join(", ")+")","كلمات مثل login وverify في الرابط نفسه تستدعي الحذر.","Words like login/verify inside the URL itself call for caution.","Woorden als login/verify in de URL zelf vragen om voorzichtigheid.");
   });
-  var urg = URGENCY.filter(function(w){ return lower.indexOf(w.toLowerCase())>-1; });
-  if(urg.length) add(Math.min(20,8+urg.length*4),"orange","لغة استعجال وتهديد","Urgency / threat language","Urgentie- / dreigtaal","الضغط الزمني يدفعك للنقر دون تفكير: «"+urg.slice(0,3).join("، ")+"»","Time pressure pushes you to click without thinking: \""+urg.slice(0,3).join(", ")+"\"","Tijdsdruk duwt je om zonder nadenken te klikken: \""+urg.slice(0,3).join(", ")+"\"");
-  var cred = CRED_REQ.filter(function(w){ return lower.indexOf(w.toLowerCase())>-1; });
-  if(cred.length) add(20,"red","طلب بيانات اعتماد أو رموز تحقق","Requests credentials or verification codes","Vraagt om inloggegevens of verificatiecodes","لا جهة شرعية تطلب كلمة مرورك أو رمز التحقق عبر رسالة.","No legitimate party asks for your password or code by message.","Geen legitieme partij vraagt per bericht om je wachtwoord of code.");
-  if(/\.(exe|scr|bat|js|vbs|jar|msi|dmg|iso|img)\b/i.test(text)) add(20,"red","مرفق أو ملف تنفيذي خطير","Dangerous executable attachment/file","Gevaarlijke uitvoerbare bijlage/ bestand","الملفات التنفيذية غير المتوقعة وسيلة شائعة لنشر البرمجيات الخبيثة.","Unexpected executables are a common malware delivery method.","Onverwachte uitvoerbare bestanden zijn een veelgebruikte malware-methode.");
-  if(/\.zip\b|\.rar\b|\.7z\b/i.test(text) && allUrls.length) add(8,"amber","أرشيف مضغوط مرتبط بالرسالة","Compressed archive linked in message","Gecomprimeerd archief in bericht","الأرشيفات قد تخفي ملفات تنفيذية عن الفحص.","Archives can hide executables from scanning.","Archieven kunnen uitvoerbare bestanden verbergen voor scanning.");
-  if(!allUrls.length && !urg.length && !cred.length){
-    findings.push({level:"green",title:L3("لا روابط ولا مؤشرات ضغط واضحة","No links or clear pressure indicators","Geen links of duidelijke drukindicatoren"),desc:L3("يبقى التحقق من هوية المرسل عبر قناة مستقلة هو الأساس.","Verifying the sender via an independent channel remains essential.","De afzender verifiëren via een onafhankelijk kanaal blijft essentieel.")});
-  }
+  var urg=URGENCY.filter(function(w){ return lower.indexOf(w)>-1; });
+  if(urg.length) add(Math.min(25,8+urg.length*5),"orange","لغة استعجال وتهديد","Urgency / threat language","Urgentie- / dreigtaal","الضغط الزمني يدفعك للنقر دون تفكير: «"+urg.slice(0,3).join("، ")+"»","Time pressure pushes you to click without thinking: \""+urg.slice(0,3).join(", ")+"\"","Tijdsdruk duwt je om zonder nadenken te klikken: \""+urg.slice(0,3).join(", ")+"\"");
+  if(/\b(dear customer|dear user|beste klant|geachte klant|عزيزي العميل)\b/i.test(text))
+    add(6,"amber","تحية عامة بدل اسمك","Generic greeting instead of your name","Algemene aanhef in plaats van je naam","","","");
+  if(/\.(exe|scr|bat|cmd|js|vbs|jar|msi|dmg|iso|img)\b/i.test(text))
+    add(20,"red","مرفق أو ملف تنفيذي خطير","Dangerous executable attachment/file","Gevaarlijke uitvoerbare bijlage/bestand","الملفات التنفيذية غير المتوقعة وسيلة شائعة لنشر البرمجيات الخبيثة.","Unexpected executables are a common malware delivery method.","Onverwachte uitvoerbare bestanden zijn een veelgebruikte malware-methode.");
+  if(/\b(bit\.ly|tinyurl\.com|t\.co|goo\.gl|rb\.gy|cutt\.ly)\b/i.test(text))
+    add(12,"amber","رابط مختصر يخفي الوجهة","Shortened URL hides destination","Verkorte URL verbergt bestemming","لا يمكنك معرفة أين يذهب الرابط قبل النقر.","You cannot see where the link goes before clicking.","Je kunt niet zien waar de link heen gaat voor je klikt.");
+  if(CRED_REQ.some(function(w){ return lower.indexOf(w)>-1; }))
+    add(20,"red","طلب بيانات اعتماد أو رموز تحقق","Requests credentials or verification codes","Vraagt om inloggegevens of verificatiecodes","لا جهة شرعية تطلب كلمة مرورك أو رمز التحقق عبر رسالة.","No legitimate party asks for your password or code by message.","Geen legitieme partij vraagt per bericht om je wachtwoord of code.");
+  if(/\.(zip|rar|7z)\b/i.test(text) && urls.length)
+    add(8,"amber","أرشيف مضغوط مرتبط بالرسالة","Compressed archive linked in message","Gecomprimeerd archief in bericht","الأرشيفات قد تخفي ملفات تنفيذية عن الفحص.","Archives can hide executables from scanning.","Archieven kunnen uitvoerbare bestanden verbergen voor scanning.");
   score=Math.min(100,score);
   return {score:score,findings:findings};
 }
+/* PARITY-END: phishing */
 var PH_SAMPLE_BAD = "URGENT: Your PayPal account has been suspended! Unusual activity detected. Verify now within 24 hours or your account will be closed. Confirm your identity and enter your password here: http://paypal-secure-verify.xn--paypa1-7ya.top@185.220.101.47/login";
 var PH_SAMPLE_GOOD = "Hi team, the meeting notes are ready on our intranet: https://intranet.example.com/notes/weekly. No action needed — read them whenever you have time this week. Thanks!";
 function runPhishing(){
@@ -679,6 +710,7 @@ var HEADER_DEFS=[
  {key:"referrer-policy",name:"Referrer-Policy",ar:"يتحكم بما يُسرَّب من عنوان الصفحة للمواقع الأخرى.",en:"Controls how much URL information leaks to other sites.",nl:"Bepaalt hoeveel URL-informatie naar andere sites lekt."},
  {key:"permissions-policy",name:"Permissions-Policy",ar:"يقيّد ميزات المتصفح مثل الكاميرا والموقع.",en:"Restricts browser features such as camera and geolocation.",nl:"Beperkt browserfuncties zoals camera en geolocatie."},
  {key:"cross-origin-opener-policy",name:"Cross-Origin-Opener-Policy",ar:"يعزل سياق التصفح عن النوافذ الأخرى.",en:"Isolates the browsing context from other windows.",nl:"Isoleert de browsingcontext van andere vensters."},
+ {key:"cross-origin-embedder-policy",name:"Cross-Origin-Embedder-Policy",ar:"يفرض عزل الموارد عبر الأصول (مكافأة).",en:"Requires cross-origin resource isolation (bonus).",nl:"Vereist cross-origin resource-isolatie (bonus)."},
  {key:"cross-origin-resource-policy",name:"Cross-Origin-Resource-Policy",ar:"يمنع مواقع أخرى من تحميل مواردك.",en:"Stops other sites from loading your resources.",nl:"Voorkomt dat andere sites je resources laden."}
 ];
 function parseHeaders(text){
@@ -690,37 +722,75 @@ function parseHeaders(text){
   return map;
 }
 var HD_SAMPLE="HTTP/2 200\nContent-Type: text/html; charset=utf-8\nServer: nginx\nX-Content-Type-Options: nosniff\nCache-Control: no-store";
+/* PARITY-BEGIN: headers — weighted grading mirrors lib/headers.js gradeHeaders() exactly.
+   test/parity.test.js extracts this block and asserts UI score/grade === CLI. */
+function gradeHeadersUI(h){
+  var findings=[], score=0;
+  function add(points,status,header){ findings.push({header:header,status:status,points:points}); }
+  var csp=h["content-security-policy"];
+  if(!csp) add(0,"missing","content-security-policy");
+  else{
+    var pts=25, issues=0;
+    if(/unsafe-inline/i.test(csp)){ pts-=8; issues++; }
+    if(/unsafe-eval/i.test(csp)){ pts-=7; issues++; }
+    if(!/default-src|script-src/i.test(csp)){ pts-=5; issues++; }
+    if(/(^|[\s;])\*(?=[\s;]|$)/.test(csp)){ pts-=5; issues++; }
+    pts=Math.max(pts,5); score+=pts;
+    add(pts,issues?"weak":"ok","content-security-policy");
+  }
+  var hsts=h["strict-transport-security"];
+  if(!hsts) add(0,"missing","strict-transport-security");
+  else{
+    var m=hsts.match(/max-age\s*=\s*(\d+)/i), age=m?Number(m[1]):0;
+    var hp=age>=31536000?20:age>=86400?12:5, hIssues=0;
+    if(age<31536000) hIssues++;
+    if(!/includesubdomains/i.test(hsts)){ hp-=2; hIssues++; }
+    hp=Math.max(hp,0); score+=hp;
+    add(hp,hIssues?"weak":"ok","strict-transport-security");
+  }
+  if(/nosniff/i.test(h["x-content-type-options"]||"")){ score+=15; add(15,"ok","x-content-type-options"); }
+  else add(0,"missing","x-content-type-options");
+  var xfo=h["x-frame-options"], frameAncestors=csp&&/frame-ancestors/i.test(csp);
+  if(frameAncestors||/deny|sameorigin/i.test(xfo||"")){ score+=15; add(15,"ok","x-frame-options"); }
+  else add(0,"missing","x-frame-options");
+  var rp=h["referrer-policy"];
+  if(!rp) add(0,"missing","referrer-policy");
+  else if(/unsafe-url|no-referrer-when-downgrade/i.test(rp)){ score+=4; add(4,"weak","referrer-policy"); }
+  else{ score+=10; add(10,"ok","referrer-policy"); }
+  if(h["permissions-policy"]||h["feature-policy"]){ score+=10; add(10,"ok","permissions-policy"); }
+  else add(0,"missing","permissions-policy");
+  [["cross-origin-opener-policy",2],["cross-origin-embedder-policy",2],["cross-origin-resource-policy",1]].forEach(function(b){
+    if(h[b[0]]){ score+=b[1]; add(b[1],"ok",b[0]); } else add(0,"bonus-missing",b[0]);
+  });
+  score=Math.min(100,score);
+  var grade=score>=90?"A":score>=75?"B":score>=60?"C":score>=40?"D":"F";
+  return {score:score,grade:grade,findings:findings};
+}
+/* PARITY-END: headers */
 function runHeaders(){
   var text=document.getElementById("hdInput").value.trim();
   var empty=document.getElementById("hdEmpty"), box=document.getElementById("hdResult");
   if(!text){ empty.hidden=false; box.hidden=true; return; }
   empty.hidden=true;
   var map=parseHeaders(text);
-  var csp=map["content-security-policy"]||"";
-  var findings=[], present=0;
-  HEADER_DEFS.forEach(function(h){
-    var ok=!!map[h.key];
-    if(h.key==="x-frame-options" && /frame-ancestors/i.test(csp)) ok=true;
-    if(ok) present++;
-    findings.push({level:ok?"green":"red",
-      title:(ok?T("hdPresent"):T("hdMissing"))+": "+h.name,
-      desc:L3(h.ar,h.en,h.nl)+(ok&&map[h.key]?" — "+map[h.key]:"")});
+  var graded=gradeHeadersUI(map);
+  var defByKey={}; HEADER_DEFS.forEach(function(h){ defByKey[h.key]=h; });
+  var present=graded.findings.filter(function(x){return x.status==="ok"||x.status==="weak";}).length;
+  var findings=graded.findings.map(function(x){
+    var h=defByKey[x.header]||{name:x.header,ar:"",en:"",nl:""};
+    var label=x.status==="ok"?T("hdPresent"):x.status==="weak"?L3("ضعيفة","Weak","Zwak"):x.status==="bonus-missing"?L3("مكافأة غائبة","Bonus missing","Bonus ontbreekt"):T("hdMissing");
+    return {level:x.status==="ok"?"green":x.status==="weak"?"amber":x.status==="bonus-missing"?"amber":"red",
+      title:label+": "+h.name+" (+"+x.points+")",
+      desc:L3(h.ar,h.en,h.nl)+(map[x.header]?" — "+map[x.header]:"")};
   });
-  if(csp && /unsafe-inline|unsafe-eval|\*\s*(;|$)/i.test(csp)){
-    findings.push({level:"amber",title:L3("سياسة CSP ضعيفة","Weak CSP policy","Zwakke CSP-policy"),desc:L3("تحتوي على unsafe-inline أو unsafe-eval أو * — راجعها وشدّدها تدريجياً.","Contains unsafe-inline, unsafe-eval, or * — review and tighten it gradually.","Bevat unsafe-inline, unsafe-eval of * — controleer en verscherp geleidelijk.")});
-  }
-  if(map["strict-transport-security"] && !/max-age\s*=\s*(3[0-9]{7}|[4-9][0-9]{7}|[0-9]{9,})/.test(map["strict-transport-security"])){
-    findings.push({level:"amber",title:L3("مدة HSTS قصيرة","Short HSTS max-age","Korte HSTS max-age"),desc:L3("يُنصح بـ max-age لا يقل عن سنة (31536000) مع includeSubDomains.","Use max-age of at least one year (31536000) with includeSubDomains.","Gebruik max-age van minstens één jaar (31536000) met includeSubDomains.")});
-  }
-  var score=Math.round(present/8*100);
-  var grade=score>=90?"A":score>=75?"B":score>=60?"C":score>=40?"D":"F";
+  var score=graded.score, grade=graded.grade;
   var sev=score>=75?"LOW":score>=50?"MEDIUM":score>=25?"HIGH":"CRITICAL";
   var nginx='add_header Content-Security-Policy "default-src \'self\'; frame-ancestors \'none\'; base-uri \'self\'" always;\nadd_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;\nadd_header X-Content-Type-Options "nosniff" always;\nadd_header X-Frame-Options "DENY" always;\nadd_header Referrer-Policy "strict-origin-when-cross-origin" always;\nadd_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;\nadd_header Cross-Origin-Opener-Policy "same-origin" always;\nadd_header Cross-Origin-Resource-Policy "same-origin" always;';
   var apache='<IfModule mod_headers.c>\n  Header always set Content-Security-Policy "default-src \'self\'; frame-ancestors \'none\'; base-uri \'self\'"\n  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"\n  Header always set X-Content-Type-Options "nosniff"\n  Header always set X-Frame-Options "DENY"\n  Header always set Referrer-Policy "strict-origin-when-cross-origin"\n  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"\n  Header always set Cross-Origin-Opener-Policy "same-origin"\n  Header always set Cross-Origin-Resource-Policy "same-origin"\n</IfModule>';
   var express='// Express (or use helmet)\napp.use((req, res, next) => {\n  res.setHeader("Content-Security-Policy", "default-src \'self\'; frame-ancestors \'none\'; base-uri \'self\'");\n  res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");\n  res.setHeader("X-Content-Type-Options", "nosniff");\n  res.setHeader("X-Frame-Options", "DENY");\n  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");\n  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");\n  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");\n  res.setHeader("Cross-Origin-Resource-Policy", "same-origin");\n  next();\n});';
   box.innerHTML='<div class="score-head">'+ringHTML(score,sevColor(sev))
     +'<div><span class="sev '+sev.toLowerCase()+'">'+esc(T("hdGrade"))+': '+grade+'</span>'
-    +'<p class="verdict">'+present+' / 8 — '+esc(L3("ترويسات أمان موجودة","security headers present","security-headers aanwezig"))+'</p></div></div>'
+    +'<p class="verdict">'+present+' / 9 — '+esc(L3("ترويسات أمان موجودة","security headers present","security-headers aanwezig"))+'</p></div></div>'
     +findingsHTML(findings)
     +'<h4 style="margin:20px 0 4px">'+esc(T("hdFix"))+'</h4>'
     +'<div class="seg" role="group" aria-label="Server" id="hdSeg">'
@@ -739,7 +809,7 @@ function runHeaders(){
     });
   });
   document.getElementById("hdCopy").addEventListener("click",function(){ copyText(snippets[cur]); });
-  RESULTS.headers={score:score,grade:grade,present:present+"/8",findings:findings.map(function(f){return f.title;})};
+  RESULTS.headers={score:score,grade:grade,present:present+"/9",findings:findings.map(function(f){return f.title;})};
 }
 
 /* ================= Email ================= */
@@ -897,11 +967,11 @@ function runSecrets(){
   var sev=total>=3?"CRITICAL":"HIGH";
   var steps=[
     L3("ألغِ كل سر مكشوف وأصدر بديلاً — الحذف من الكود وحده لا يكفي.","Revoke every exposed secret and issue replacements — deleting from code alone is not enough.","Trek elk blootgesteld geheim in en geef vervangers uit — alleen verwijderen uit code is niet genoeg."),
-    L3("انقل الأسرار إلى متغيرات بيئة أو مدير أسرار، وأضف فحص أسرار قبل الالتزام (pre-commit).","Move secrets to environment variables or a secrets manager, and add pre-commit secret scanning.","Verplaats geheimen naar omgevingsvariabelen of een secrets manager en voeg pre-commit secret-scanning toe."),
+    L3("انقل الأسرار إلى متغيرات بيئة أو مدير أسرار، وأضف فحص أسرار قبل الالتزام (pre-commit).","Move secrets to environment variables or a secrets manager, and add pre-commit secret scanning.","Verplaats secrets naar omgevingsvariabelen of een secrets manager en voeg pre-commit secret-scanning toe."),
     L3("راجع سجلات استخدام المفاتيح بحثاً عن نشاط غريب.","Review key-usage logs for unfamiliar activity.","Controleer logs van sleutelgebruik op onbekende activiteit.")
   ];
   box.innerHTML='<div class="score-head"><div><span class="sev '+sev.toLowerCase()+'">'+esc(T("sev_"+sev))+'</span>'
-    +'<p class="verdict">'+total+' '+esc(L3("سرّاً مكشوفاً محتملاً","potential exposed secrets","mogelijke blootgestelde geheimen"))+'</p></div></div>'
+    +'<p class="verdict">'+total+' '+esc(L3("سرّاً مكشوفاً محتملاً","potential exposed secrets","mogelijke blootgestelde secrets"))+'</p></div></div>'
     +findingsHTML(findings)+nextStepsHTML(steps);
   box.hidden=false;
   RESULTS.secrets={found:total,severity:sev,findings:findings.map(function(f){return f.title;})};
@@ -1188,7 +1258,7 @@ var GUIDES=[
   nl:["Browser & privacy",["Blokkeer tracking van derden; HTTPS-Only-modus.","Alleen weinig, vertrouwde extensies.","Aparte browserprofielen voor bank en algemeen web."]]},
  {icon:"🧑‍💻",ar:["البرمجة الآمنة",["تحقق من المدخلات، استعلامات مُعامَلة، ترميز المخرجات.","أسرار خارج الكود، وكلمات مرور بـ Argon2id/bcrypt.","ترويسات أمان وتحديث التبعيات باستمرار."]],
   en:["Secure coding",["Validate input, parameterized queries, encode output.","Secrets out of code; passwords with Argon2id/bcrypt.","Security headers and constantly updated dependencies."]],
-  nl:["Veilig programmeren",["Valideer invoer, geparametriseerde queries, encodeer output.","Geheimen uit code; wachtwoorden met Argon2id/bcrypt.","Security-headers en voortdurend bijgewerkte dependencies."]]},
+  nl:["Veilig programmeren",["Valideer invoer, geparametriseerde queries, encodeer output.","Secrets uit code; wachtwoorden met Argon2id/bcrypt.","Security-headers en voortdurend bijgewerkte dependencies."]]},
  {icon:"🚨",ar:["عند وقوع حادث",["احتوِ أولاً: افصل الشبكة وغيّر كلمات المرور من جهاز نظيف.","وثّق كل شيء وأبلغ الجهات المعنية.","راقب الحسابات والبنك لأسابيع."]],
   en:["When an incident happens",["Contain first: disconnect and rotate passwords from a clean device.","Document everything and notify the right parties.","Monitor accounts and bank for weeks."]],
   nl:["Als er een incident gebeurt",["Beperk eerst: koppel los en roteer wachtwoorden vanaf een schoon apparaat.","Documenteer alles en meld bij de juiste partijen.","Monitor accounts en bank wekenlang."]]}

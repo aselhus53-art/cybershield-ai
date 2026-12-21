@@ -36,10 +36,33 @@ expected browser behaviour.
    *why* something was flagged, and get a concrete fix.
 4. Keep output mask-safe: never print a full secret or password.
 
+## Adding a detection rule (checklist)
+
+1. Implement the signal in **both** surfaces with identical weight and
+   conditions: `lib/` (CLI) and the `PARITY-BEGIN/END` block in `app.js`
+   (web UI). Scoring parity is a product guarantee, not a nicety.
+2. Add the case to `test/parity.test.js` (`PHISH_CASES` / `HEADER_CASES`)
+   and a fixture if it needs one. `npm test` must stay green.
+3. Document the weight in the README scoring table in the same PR.
+4. Phrase findings as indicators ("possible…", "likely…"), never as
+   proof, and give a concrete next step.
+5. Mask-safe output: never print a full secret, password or token.
+
 ## Translations
 
 The web UI ships in Arabic (RTL), English and Dutch. Translation fixes are
-very welcome; keep security terminology consistent with the existing strings.
+very welcome. To keep consistency:
+
+- Follow the [trilingual glossary](docs/GLOSSARY.md)
+  ([`docs/glossary.json`](docs/glossary.json)): use مؤشر اشتباه /
+  Phishing-indicatie for the score, فاحص الأسرار الحساسة /
+  Secrets-scanner, روابط MITRE ATT&CK / MITRE ATT&CK-koppelingen, etc.
+- Respect the **Do Not Translate** list (MITRE ATT&CK, SPF/DKIM/DMARC,
+  CLI, security.txt, commands) — Latin script in every language.
+- Keep tab/button labels short; explanations go in subtitles.
+- Every i18n key must exist in all three languages in the same change
+  (159 keys each at v1.0.4); check RTL rendering of code/commands
+  (LTR-isolated containers) before submitting.
 
 ## Pull requests
 

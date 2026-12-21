@@ -13,7 +13,7 @@ import { hashData } from "../lib/hash.js";
 import { analyzeEmailHeaders } from "../lib/email.js";
 import { analyzeLogs } from "../lib/logs.js";
 
-const VERSION = "1.0.3";
+const VERSION = "1.0.4";
 
 const HELP = `cybershield-check v${VERSION} — defensive security toolkit CLI
 Local-first, zero dependencies, zero telemetry. Web version (offline PWA):
@@ -56,7 +56,7 @@ Examples:
 const COMMAND_HELP = {
   headers: "Usage: cybershield-check headers <url> | --file <headers.txt> [--json]\nGrades CSP, HSTS, X-Content-Type-Options, framing, Referrer-Policy,\nPermissions-Policy (+ cross-origin isolation bonus). Exit 1 if score < 60.",
   phishing: "Usage: cybershield-check phishing <text-or-url> | --file <file> [--json]\nDeterministic heuristic score 0-100. Exit 1 if score >= 50.",
-  secrets: "Usage: cybershield-check secrets <path...> [--json]\nScans files/directories (skips node_modules, .git, binaries, files > 1 MB).\nValues are masked in output. Exit 1 if any secret is found.",
+  secrets: "Usage: cybershield-check secrets <path...> [--json]\nScans files/directories (skips node_modules, .git, binaries, files > 1 MB).\nValues are masked in output. Files > 1 MB are reported as skipped (never silently treated as clean). Exit 1 if any secret is found or any file was skipped.",
   securitytxt: "Usage: cybershield-check securitytxt <url> | --file <file> [--json]\n       cybershield-check securitytxt generate --contact <uri> [--expires <date>]\n         [--encryption <url>] [--languages \"en, nl\"] [--canonical <url>] [--policy <url>]\nValidates/generates RFC 9116 security.txt. Exit 1 if invalid/expired.",
   password: "Usage: cybershield-check password --generate [--length 20] [--no-symbols] [--json]\n       echo -n 'my password' | cybershield-check password --check [--json]\n--check reads stdin and never echoes the password. Exit 1 if entropy < 40 bits.",
   hash: "Usage: cybershield-check hash <text> [--algo sha256|sha384|sha512] [--json]\n       cybershield-check hash --file <path> [--algo ...] [--json]",
@@ -118,7 +118,13 @@ async function cmdHeaders({ positional, flags }) {
   } else if (positional[0]) {
     source = positional[0];
     const url = /^https?:\/\//i.test(source) ? source : `https://${source}`;
-    const res = await fetchWithTimeout(url);
+    let parsed;
+    try { parsed = new URL(url); } catch { usageError(`invalid URL: "${source}" — expected e.g. https://example.org`); }
+    if (!/^https?:$/.test(parsed.protocol) || !parsed.hostname.includes("."))
+      usageError(`invalid URL: "${source}" — expected e.g. https://example.org`);
+    let res;
+    try { res = await fetchWithTimeout(url); }
+    catch (e) { usageError(`could not fetch ${url} (${e.name === "AbortError" ? "timed out after 15s" : e.message}). Check the URL and your network connection.`); }
     headersObj = {};
     res.headers.forEach((v, k) => { headersObj[k] = v; });
     source = `${url} (HTTP ${res.status})`;
@@ -163,14 +169,19 @@ async function cmdPhishing({ positional, flags }) {
 const SKIP_DIRS = new Set(["node_modules", ".git", ".hg", ".svn", "dist", "build", "coverage", "vendor"]);
 const BINARY_EXT = new Set([".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".tgz", ".exe", ".dll", ".so", ".dylib", ".woff", ".woff2", ".ttf", ".mp3", ".mp4", ".bin", ".class", ".jar"]);
 
-async function collectFiles(target, acc) {
+async function collectFiles(target, acc, skipped) {
   const st = await stat(target);
   if (st.isDirectory()) {
     for (const entry of await readdir(target)) {
       if (SKIP_DIRS.has(entry)) continue;
-      await collectFiles(path.join(target, entry), acc);
+      await collectFiles(path.join(target, entry), acc, skipped);
     }
-  } else if (st.isFile() && st.size <= 1024 * 1024 && !BINARY_EXT.has(path.extname(target).toLowerCase())) {
+  } else if (st.isFile()) {
+    if (BINARY_EXT.has(path.extname(target).toLowerCase())) return; // binary by extension: not a secret-bearing text file
+    if (st.size > 1024 * 1024) {
+      skipped.push({ file: target, size: st.size, reason: `file larger than 1 MB (${(st.size / 1048576).toFixed(1)} MB) — not scanned` });
+      return;
+    }
     acc.push(target);
   }
 }
@@ -178,9 +189,10 @@ async function collectFiles(target, acc) {
 async function cmdSecrets({ positional, flags }) {
   if (!positional.length) usageError("secrets needs at least one <path>");
   const files = [];
+  const skipped = [];
   for (const target of positional) {
     if (!existsSync(target)) usageError(`path not found: ${target}`);
-    await collectFiles(target, files);
+    await collectFiles(target, files, skipped);
   }
   const findings = [];
   let scanned = 0;
@@ -190,16 +202,21 @@ async function cmdSecrets({ positional, flags }) {
     scanned++;
     findings.push(...scanText(buf.toString("utf8"), file));
   }
-  const human = findings.length
+  const skipLines = skipped.length
+    ? ["", `WARNING: ${skipped.length} file(s) were SKIPPED and NOT scanned (result is not a clean bill of health):`,
+       ...skipped.map((k) => `  [SKIPPED] ${k.file} — ${k.reason}`)]
+    : [];
+  const human = (findings.length
     ? [
         `Found ${findings.length} potential secret(s) in ${scanned} scanned file(s):`,
         ...findings.map((f) => `  [${f.severity}] ${f.file}:${f.line} ${f.type} — ${f.masked}`),
         "",
         ...SECRET_GUIDANCE.map((g) => `  - ${g}`),
-      ].join("\n")
-    : `No exposed secrets found in ${scanned} scanned file(s).`;
-  out(flags, { command: "secrets", scannedFiles: scanned, findings, guidance: SECRET_GUIDANCE }, human);
-  process.exit(findings.length ? 1 : 0);
+      ]
+    : [`No exposed secrets found in ${scanned} scanned file(s).`]
+  ).concat(skipLines).join("\n");
+  out(flags, { command: "secrets", scannedFiles: scanned, skippedFiles: skipped, findings, guidance: SECRET_GUIDANCE }, human);
+  process.exit(findings.length || skipped.length ? 1 : 0);
 }
 
 async function cmdSecurityTxt({ positional, flags }) {

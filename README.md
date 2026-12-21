@@ -1,6 +1,7 @@
 # CyberShield AI — Defensive Security Toolkit
 
 [![npm version](https://img.shields.io/npm/v/cybershield-check.svg)](https://www.npmjs.com/package/cybershield-check)
+[![npm downloads](https://img.shields.io/npm/dm/cybershield-check.svg)](https://www.npmjs.com/package/cybershield-check)
 [![CI](https://github.com/aselhus53-art/cybershield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/aselhus53-art/cybershield-ai/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 
@@ -12,6 +13,10 @@ third-party CDNs.
 - 📦 **CLI:** `npx cybershield-check --help`
 - 🌍 **Trilingual web UI:** Arabic (RTL), English, Nederlands —
   [README بالعربية](README.ar.md) · [README in het Nederlands](README.nl.md)
+- 📖 **Terminology:** [trilingual glossary](docs/GLOSSARY.md)
+  ([JSON](docs/glossary.json)) — indicator, not verdict, in all three languages
+
+![CyberShield AI](https://aselhus53-art.github.io/cybershield-ai/og.png)
 
 ## Why
 
@@ -207,7 +212,10 @@ Next steps:
 ### Phishing score (0–100)
 
 Deterministic additive heuristics — same input, same score, in any UI
-language. Nothing subtracts points; a low score means *few signals were
+language **and on both surfaces**: the web UI and the CLI use identical
+weights, enforced by `test/parity.test.js`. Brand impersonation is counted
+once per URL however many brand words match, and raw-IP hosts get no
+subdomain penalty. Nothing subtracts points; a low score means *few signals were
 found*, not that a message is proven safe. Main factors (per URL unless
 noted):
 
@@ -218,12 +226,13 @@ noted):
 | Punycode (`xn--`) host | +25 |
 | Urgency/pressure language (EN/AR/NL, scaled by hits) | +13 to +25 |
 | `@` in URL hiding the real host | +20 |
+| Message asks for credentials / verification code | +20 |
 | Executable attachment mentioned (.exe/.scr/.jar/…) | +20 |
 | Plain HTTP link | +15 |
 | Many subdomains (≥5 labels) | +15 |
 | Suspicious TLD (.top/.xyz/.click/…) or URL shortener | +12 |
 | Credential words in URL (login/verify/secure/…), unparseable URL | +10 |
-| Long URL, many hyphens, heavy percent-encoding | +8 each |
+| Long URL, many hyphens, heavy percent-encoding, compressed archive linked (.zip/.rar/.7z) | +8 each |
 | Generic greeting ("Dear customer", "Beste klant", …) | +6 |
 
 Severity bands: **0–9 MINIMAL · 10–24 LOW · 25–49 MEDIUM · 50–74 HIGH ·
@@ -250,7 +259,7 @@ triage hints based on line patterns, not proof of compromise.
 | Exit code | Meaning |
 |---|---|
 | `0` | OK / no blocking findings |
-| `1` | Findings or validation failure (headers score < 60, phishing ≥ 50, secrets found, invalid security.txt, weak password < 40 bits, email auth failure, HIGH/CRITICAL logs) |
+| `1` | Findings or validation failure (headers score < 60, phishing ≥ 50, secrets found **or files skipped as > 1 MB** (never silently clean; `--json` lists `skippedFiles`), invalid security.txt, weak password < 40 bits, email auth failure, HIGH/CRITICAL logs) |
 | `2` | Usage error (unknown command/flags) |
 
 Every command supports `--json` for machine-readable output (real,
@@ -281,6 +290,21 @@ when headers regress below the threshold:
 
 Safe sample inputs for every check live in [`examples/`](examples/)
 (fake values only, run fully offline).
+
+### Limits worth knowing
+
+- **Headers/DNS reflect one vantage point.** A live `headers <url>` fetch
+  shows what this machine received at that moment; CDNs, geo-routing,
+  bot protection and A/B layers can serve different headers elsewhere.
+  Treat a single fetch as a sample, not ground truth for every visitor.
+- **Heuristics have false positives and false negatives** (إيجابي كاذب /
+  سلبي كاذب, fout-positief / fout-negatief): legitimate urgent mail can
+  score points, and novel lures can score low. The indicator supports a
+  decision; it does not make it.
+- **CLI sensitive input:** the CLI never stores, uploads or echoes the
+  text, logs, headers or passwords you pass it. Secret values are masked
+  in output, and `password --check` reads stdin without echoing. (Your
+  shell history is yours: prefer `--file`/stdin over inline secrets.)
 
 ## Contributing and reporting
 

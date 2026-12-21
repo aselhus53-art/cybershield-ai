@@ -4,6 +4,33 @@ All notable changes to CyberShield AI / cybershield-check are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-21
+
+Scoring parity, terminology and mobile fixes (QA + on-device testing):
+
+- **UI = CLI scoring**: web UI phishing weights/bands now mirror
+  `lib/phishing.js` exactly (incl. MINIMAL band); credential-request (+20)
+  and archive (+8) signals merged into both surfaces, generic-greeting (+6)
+  and encoded-path (+8) into the UI. Brand impersonation counted once per
+  URL (was double-counted: UI 90 vs CLI 75 on an ING lookalike). Raw-IP
+  hosts no longer get a subdomain penalty. Headers grading in the UI is
+  now the CLI's weighted model. Enforced by `test/parity.test.js`.
+- **Secrets CLI**: files > 1 MB are reported as SKIPPED with a warning and
+  exit 1 (never silently "clean"); `--json` includes `skippedFiles`.
+- Clear error for invalid `headers <url>` input.
+- Mobile: horizontal-overflow prevention, 44px touch targets, score-ring
+  `role="img"` + localized aria-label.
+- Trilingual glossary (`docs/GLOSSARY.md` + `docs/glossary.json`) with
+  Do-Not-Translate list; AR/NL terminology applied (مؤشر اشتباه التصيد,
+  Phishing-indicatie, Secrets-scanner, E-mailverificatie, MITRE ATT&CK
+  links/koppelingen, Loganalyse); offline-fallback note in the UI.
+  i18n parity: 159 keys in each of ar/en/nl.
+- OG/Twitter meta + canonical, generated `og.png` and manifest
+  screenshots (CI-generated, repo stays text-only), README downloads
+  badge, limits (geo/CDN variance, CLI sensitive input), CONTRIBUTING
+  rule/translation checklists, Dependabot config.
+- Service-worker cache bumped to `v1.0.4`.
+
 ## [1.0.3] - 2026-12-21
 
 ### Documentation

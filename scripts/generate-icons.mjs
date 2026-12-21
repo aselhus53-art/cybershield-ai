@@ -230,3 +230,53 @@ for (const [name, size, opts] of ICONS) {
   writeFileSync(join(outDir, name), png);
   console.log(`icons/${name} (${size}x${size}, ${png.length} bytes)`);
 }
+
+/* ------------------------------------------------- OG image + screenshots --
+ * Binary images are generated, never committed (text-only repo). The Pages
+ * deploy runs this script, then stages og.png + screenshots/ (see
+ * .github/workflows/pages.yml). Artwork: navy gradient + teal shield,
+ * matching the LinkedIn banner design (text is in the page meta, not baked
+ * into the image, so it stays correct in all three languages). */
+function renderWide(width, height, shieldCx, shieldCy, shieldScale) {
+  const SS = 2;
+  const rgba = Buffer.alloc(width * height * 4);
+  for (let py = 0; py < height; py++) {
+    for (let px = 0; px < width; px++) {
+      let r = 0, g = 0, b = 0;
+      for (let sy = 0; sy < SS; sy++) {
+        for (let sx = 0; sx < SS; sx++) {
+          const x = px + (sx + 0.5) / SS, y = py + (sy + 0.5) / SS;
+          const t = y / height;
+          let rgb = [lerp(BG_TOP[0], BG_BOTTOM[0], t), lerp(BG_TOP[1], BG_BOTTOM[1], t), lerp(BG_TOP[2], BG_BOTTOM[2], t)];
+          const glow = Math.max(0, 1 - Math.hypot(x - shieldCx, y - shieldCy) / (height * 0.55)) ** 2 * 0.22;
+          rgb = rgb.map((v, i) => lerp(v, TEAL[i], glow));
+          // map pixel into 64x64 shield viewBox centred at (shieldCx, shieldCy)
+          const vx = 32 + (x - shieldCx) / shieldScale;
+          const vy = 32 + (y - shieldCy) / shieldScale;
+          if (vx > 11 && vx < 53 && vy > 5 && vy < 57) {
+            if (insidePolygon(vx, vy, SHIELD)) rgb = SHIELD_FILL.slice();
+            if (distSqToSegs(vx, vy, SHIELD_SEGS) <= 1.2) rgb = TEAL.slice();
+            if (distSqToSegs(vx, vy, CHECK_SEGS) <= 2.6) rgb = TEAL.slice();
+          }
+          r += rgb[0]; g += rgb[1]; b += rgb[2];
+        }
+      }
+      const i = (py * width + px) * 4, n = SS * SS;
+      rgba[i] = Math.round(r / n); rgba[i + 1] = Math.round(g / n); rgba[i + 2] = Math.round(b / n); rgba[i + 3] = 255;
+    }
+  }
+  return encodePng(width, height, rgba);
+}
+{
+  const og = renderWide(1200, 630, 880, 315, 9);
+  writeFileSync(join(repoRoot, "og.png"), og);
+  console.log(`og.png (1200x630, ${og.length} bytes)`);
+  const shotsDir = join(repoRoot, "screenshots");
+  mkdirSync(shotsDir, { recursive: true });
+  const wide = renderWide(1200, 630, 600, 315, 9);
+  writeFileSync(join(shotsDir, "screenshot-wide.png"), wide);
+  console.log(`screenshots/screenshot-wide.png (1200x630, ${wide.length} bytes)`);
+  const narrow = renderWide(720, 1280, 360, 520, 10);
+  writeFileSync(join(shotsDir, "screenshot-narrow.png"), narrow);
+  console.log(`screenshots/screenshot-narrow.png (720x1280, ${narrow.length} bytes)`);
+}
