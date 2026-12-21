@@ -86,6 +86,12 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(5,8,15,.88);backdrop
 .privacy-strip>span{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;color:var(--muted)}
 .privacy-strip b{color:var(--teal);font-weight:700}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+.dl-section{margin:0 0 26px;scroll-margin-top:96px}
+.dl-section .card ul{margin:10px 0;padding-inline-start:20px;color:var(--muted);font-size:.94rem}
+.dl-section .card li{margin:6px 0}
+.dl-section .card .btn{margin-top:10px}
+.dl-flash{outline:2px solid var(--teal);outline-offset:3px}
 /* ---------- layout ---------- */
 .app{display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px;align-items:start;padding-bottom:34px}
 nav.tabs{position:sticky;top:86px;display:flex;flex-direction:column;gap:8px}
@@ -268,11 +274,44 @@ footer .foot-line{margin:4px 0}
       <span><b>✓</b><span data-i18n="priv5">صفر مكتبات خارجية (CDN)</span></span>
     </div>
     <div class="hero-cta">
-      <button type="button" class="btn primary" data-goto="assistant" data-i18n="ctaAssistant">اسأل المساعد الدفاعي</button>
+      <a class="btn primary" href="#download" id="downloadCta" data-i18n="ctaDownload">⬇ تحميل / تثبيت التطبيق</a>
+      <button type="button" class="btn" data-goto="assistant" data-i18n="ctaAssistant">اسأل المساعد الدفاعي</button>
       <button type="button" class="btn" data-goto="phishing" data-i18n="ctaPhishing">افحص رابطاً مشبوهاً</button>
       <button type="button" class="btn" data-goto="checklist" data-i18n="ctaChecklist">ابدأ قائمة التحصين</button>
     </div>
   </div>
+
+  <section class="panel dl-section" id="download" aria-labelledby="dlHeading">
+    <h3 id="dlHeading" data-i18n="dlTitle">التحميل والتثبيت</h3>
+    <p class="sub" data-i18n="dlSub">ثلاث طرق للحصول على CyberShield AI — اختر ما يناسب جهازك.</p>
+    <div class="grid3">
+      <div class="card">
+        <h4 data-i18n="dlPhoneT">📱 على الهاتف (تطبيق PWA)</h4>
+        <p data-i18n="dlPhone">ثبّته على شاشتك الرئيسية وسيعمل كتطبيق كامل دون إنترنت:</p>
+        <ul id="dlSteps">
+          <li data-i18n="dlAndroid">أندرويد Chrome: النقاط الثلاث ⋮ ← «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية»</li>
+          <li data-i18n="dlSamsung">سامسونج إنترنت: القائمة ☰ ← «إضافة الصفحة إلى» ← «الشاشة الرئيسية»</li>
+          <li data-i18n="dlIos">آيفون Safari: زر المشاركة ← «الإضافة إلى الشاشة الرئيسية»</li>
+        </ul>
+        <p data-i18n="dlOffline">بعد التثبيت يعمل 100% دون اتصال، وتبقى كل بياناتك على جهازك.</p>
+        <button type="button" class="btn primary" id="installAppSection" data-i18n="dlInstallBtn">تثبيت التطبيق الآن</button>
+      </div>
+      <div class="card">
+        <h4 data-i18n="dlCliT">💻 سطر الأوامر (CLI)</h4>
+        <p data-i18n="dlCli">للطرفية وCI — بدون أي تبعيات، يتطلب Node 18 أو أحدث:</p>
+        <pre class="code" dir="ltr">npx cybershield-check --help
+npm install -g cybershield-check</pre>
+        <button type="button" class="btn" id="dlCopyCli" data-i18n="copy">نسخ</button>
+      </div>
+      <div class="card">
+        <h4 data-i18n="dlZipT">📦 تحميل الملفات (zip / tgz)</h4>
+        <p data-i18n="dlZip">حمّل حزمة التطبيق (zip) أو حزمة CLI ‏(tgz) من أحدث إصدار على GitHub:</p>
+        <a class="btn primary" href="https://github.com/aselhus53-art/cybershield-ai/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlZipBtn">تحميل من أحدث إصدار ↗</a>
+        <br>
+        <a class="btn" href="https://www.npmjs.com/package/cybershield-check" target="_blank" rel="noopener noreferrer">npm: cybershield-check ↗</a>
+      </div>
+    </div>
+  </section>
 
   <div class="app" id="main">
     <nav class="tabs" role="tablist" aria-label="CyberShield AI tools" id="tablist"></nav>
@@ -285,6 +324,7 @@ footer .foot-line{margin:4px 0}
     <div class="gdpr" data-i18n="gdpr">GDPR/AVG المادتان 5 و25 · لا تغادر أي بيانات شخصية هذا المتصفح</div>
     <p class="foot-line">CyberShield AI · MIT · Aseel Al-Rusabi · Gouda, Netherlands</p>
     <div class="links">
+      <a href="#download" data-i18n="dlTitle">التحميل والتثبيت</a>
       <a href="https://github.com/aselhus53-art" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://aselhus53-art.github.io/cybershield-ai/" target="_blank" rel="noopener noreferrer">Portfolio</a>
       <a href="https://www.linkedin.com/in/aseel-al-rusabi-93969a1b2" target="_blank" rel="noopener noreferrer">LinkedIn</a>

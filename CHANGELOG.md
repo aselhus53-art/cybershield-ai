@@ -4,6 +4,15 @@ All notable changes to CyberShield AI / cybershield-check are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.5] - 2026-12-21
+
+- **Visible Download & install section** on the main page: always-shown
+  ⬇ Download / Install button in the hero (trilingual, not hidden behind
+  `beforeinstallprompt`) scrolling to a new section with phone install
+  steps (Android Chrome, Samsung Internet, iOS Safari), CLI commands with
+  copy button, and zip/tgz download via the latest GitHub release.
+  Footer link added. No behavior change to the tools.
+
 ## [1.0.4] - 2026-12-21
 
 Scoring parity, terminology and mobile fixes (QA + on-device testing):

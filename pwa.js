@@ -2,6 +2,7 @@
 (function(){
   var labels={ar:"تثبيت التطبيق",en:"Install app",nl:"App installeren"};
   var btn=document.getElementById("installApp");
+  var btnSection=document.getElementById("installAppSection");
   var deferred=null;
   function setLabel(){ if(btn) btn.textContent=labels[document.documentElement.lang]||labels.en; }
   setLabel();
@@ -11,11 +12,19 @@
     e.preventDefault(); deferred=e;
     if(btn&&!standalone) btn.hidden=false;
   });
-  if(btn) btn.addEventListener("click",function(){
-    if(!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(){ deferred=null; btn.hidden=true; });
-  });
+  function doInstall(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; if(btn) btn.hidden=true; });
+    }else{
+      var steps=document.getElementById("dlSteps");
+      if(steps){ steps.scrollIntoView({behavior:"smooth",block:"center"});
+        steps.classList.add("dl-flash");
+        setTimeout(function(){ steps.classList.remove("dl-flash"); },2400); }
+    }
+  }
+  if(btn) btn.addEventListener("click",doInstall);
+  if(btnSection) btnSection.addEventListener("click",doInstall);
   window.addEventListener("appinstalled",function(){ deferred=null; if(btn) btn.hidden=true; });
   if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
     window.addEventListener("load",function(){
