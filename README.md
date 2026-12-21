@@ -140,6 +140,68 @@ Use it in CI, e.g. fail a build when secrets are committed or headers regress:
 Aligned with OWASP guidance, MITRE ATT&CK, NIST CSF 2.0, CIS Controls v8 and
 RFC 9116. Defensive use only.
 
+## What runs locally vs. what needs manual input
+
+The web app **never makes network requests** — its Content-Security-Policy
+sets `connect-src 'none'`, so the browser itself blocks outbound calls. The
+CLI only fetches a URL when you explicitly pass one. Some checks therefore
+analyze data you paste instead of querying live services:
+
+| Check | Where it runs | Network? |
+|---|---|---|
+| Defensive assistant | Browser / local rules | None |
+| Phishing triage | Browser or CLI, on pasted text/URL | None — URLs are analyzed as text, never visited |
+| Security headers (paste / `--file`) | Browser or CLI | None |
+| Security headers (`headers <url>`, CLI only) | CLI | Fetches that one URL to read its response headers |
+| Email SPF/DKIM/DMARC | Browser or CLI, on pasted headers | None — parses the `Authentication-Results` your mail server already computed; **no live DNS lookups** |
+| Log analysis | Browser or CLI, on pasted/file logs | None |
+| Secrets scanner | Browser (pasted text) or CLI (local files) | None |
+| Password check/generator, hash | Browser or CLI | None — passwords are never echoed or sent |
+| security.txt validate (paste / `--file`) | Browser or CLI | None |
+| security.txt (`securitytxt <url>`, CLI only) | CLI | Fetches `/.well-known/security.txt` from that host only |
+
+Triage a log file with MITRE ATT&CK tags (real output, trimmed):
+
+```console
+$ npx cybershield-check logs --file sample.log
+Log triage: 9 event(s) in 10 line(s) — severity CRITICAL
+  Techniques: T1110 x6, T1078 x1, T1136 x1, T1562.001 x1
+  [HIGH] line 1 T1110 Brute Force: ... Failed password for root from 203.0.113.10 ...
+  [CRITICAL] line 9 T1562.001 Impair Defenses: ... auditd stopped ...
+  Note: Successful login(s) in the same log as repeated failures — verify whether an attacker got in (T1078).
+```
+
+A benign message scores low, and says so honestly (real output):
+
+```console
+$ npx cybershield-check phishing "Hi team, meeting notes are on the intranet: https://intranet.example.com/notes. No action needed."
+Phishing risk: 0/100 (MINIMAL)
+  No signals detected.
+Next steps:
+  - No strong phishing signals found. Still verify unexpected requests through official channels.
+```
+
+## Requirements and limits
+
+- **CLI:** Node.js >= 18, zero runtime dependencies. Works offline except
+  the two explicit URL-fetch commands above.
+- **Web app:** any modern browser; installable via *Install app* /
+  *Add to Home Screen*, then fully offline after the first load.
+- **Heuristics, not guarantees:** phishing/header/log scores are
+  deterministic, explainable rules — the same input always gives the same
+  score, and every point is itemised. False positives and false negatives
+  are possible; treat results as triage guidance and verify through
+  official channels before acting.
+- **About the name:** despite "AI" in the project name, there is **no
+  machine-learning model and no generative AI** in CyberShield AI. The
+  assistant is a local, rule-based knowledge base and all checks are
+  transparent heuristics — that is deliberate, so everything can run
+  offline and be audited. The name reflects the defensive-assistant
+  concept, not a cloud model.
+- **Scope:** defensive checks only. It does not scan third-party systems,
+  exploit anything, or replace a professional security audit.
+- **Reporting vulnerabilities:** see [SECURITY.md](SECURITY.md).
+
 ## Development
 
 ```bash
@@ -159,10 +221,18 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
 
 ## Roadmap
 
+Tentative, in rough priority order:
+
+- npm trusted publishing (OIDC) for releases, replacing the bypass-2FA
+  token before npm retires that token type (announced for early 2027)
 - More assistant topics and guided checklists per platform
 - Additional secret patterns and log formats
+- Optional, clearly-labelled online checks (e.g. DNS-over-HTTPS for
+  SPF/DMARC records) — opt-in only, never silent, so the offline
+  guarantee stays the default
+- Accessibility pass (keyboard flow, screen-reader labels, contrast)
 - Signed releases and SBOM generation
-- Community translations
+- Community translations beyond Arabic/English/Dutch
 
 ## License
 

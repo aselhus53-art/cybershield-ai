@@ -4,6 +4,18 @@ All notable changes to CyberShield AI / cybershield-check are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-21
+
+### Documentation
+- Local-vs-manual-input scope table (what runs 100% locally, what the CLI
+  fetches only on explicit URL, no live DNS lookups), real example outputs
+  (log triage, benign phishing), requirements/limits, heuristic-score
+  caveats, and AI naming transparency (local rule-based assistant, no ML
+  model or generative AI). Roadmap expanded (npm trusted publishing,
+  opt-in online checks, accessibility pass). Short versions in Dutch and
+  Arabic READMEs. Service-worker cache bumped to `v1.0.3`. No behavior
+  change.
+
 ## [1.0.2] - 2026-12-21
 
 ### Fixed

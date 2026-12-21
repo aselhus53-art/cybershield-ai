@@ -67,6 +67,26 @@ python3 -m http.server 8000   # PWA op http://localhost:8000
 Zie [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) en
 [CHANGELOG.md](CHANGELOG.md).
 
+## Lokaal vs. handmatige invoer, vereisten en grenzen
+
+De webapp maakt **nooit netwerkverzoeken** (`connect-src 'none'` in de
+CSP). Alle controles — assistent, phishing, geplakte headers/e-mailheaders/
+logs, secrets, wachtwoord, hash, security.txt-validatie — draaien 100%
+lokaal. E-mailcontroles (SPF/DKIM/DMARC) analyseren de geplakte
+`Authentication-Results` en doen **geen live DNS-lookups**. Alleen de CLI
+haalt iets op als je expliciet een URL meegeeft (`headers <url>`,
+`securitytxt <url>`), en dan alleen die URL.
+
+Vereisten: CLI heeft Node.js >= 18 nodig en nul dependencies; de webapp
+werkt na de eerste load volledig offline en is installeerbaar via
+*Toevoegen aan startscherm*. Scores zijn deterministische, uitlegbare
+heuristieken — geen garantie; false positives/negatives zijn mogelijk,
+verifieer via officiële kanalen. Ondanks de naam "AI" bevat CyberShield AI
+**geen ML-model en geen generatieve AI**: de assistent is een lokale,
+regelgebaseerde kennisbank. Kwetsbaarheden melden: zie
+[SECURITY.md](SECURITY.md). De volledige tabel en voorbeelden staan in de
+[Engelse README](README.md).
+
 ## Licentie
 
 [MIT](LICENSE) © 2026 Aseel Al-Rusabi (Gouda, Nederland).
