@@ -379,7 +379,7 @@ function buildReportObject() {
     title: t("reportTitle"),
     language: state.lang,
     generated: new Date().toISOString(),
-    author: "Aseel Al-Rusabi, Gouda, Netherlands",
+    author: "Aseel Al-Rusabi",
     privacy: "zero-telemetry; connect-src none; analysis stays in the browser",
     chat: state.chat,
     phish: state.lastPhish,
@@ -398,7 +398,7 @@ function downloadMarkdownReport() {
   lines.push("");
   lines.push("- Language: " + state.lang);
   lines.push("- Generated: " + new Date().toISOString());
-  lines.push("- Author: Aseel Al-Rusabi, Gouda, Netherlands");
+  lines.push("- Author: Aseel Al-Rusabi");
   lines.push("- Privacy: zero-telemetry, connect-src 'none'");
   lines.push("");
   let any = false;

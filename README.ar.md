@@ -97,6 +97,6 @@ CSP). كل الفحوص — المساعد، التصيّد، الترويسات
 
 ## الترخيص
 
-[MIT](LICENSE) © 2026 Aseel Al-Rusabi (Gouda, Netherlands).
+[MIT](LICENSE) © 2026 Aseel Al-Rusabi.
 
 </div>

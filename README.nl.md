@@ -89,4 +89,4 @@ regelgebaseerde kennisbank. Kwetsbaarheden melden: zie
 
 ## Licentie
 
-[MIT](LICENSE) © 2026 Aseel Al-Rusabi (Gouda, Nederland).
+[MIT](LICENSE) © 2026 Aseel Al-Rusabi.

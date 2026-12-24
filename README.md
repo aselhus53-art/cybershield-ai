@@ -349,5 +349,5 @@ Tentative, in rough priority order:
 
 ## License
 
-[MIT](LICENSE) © 2026 Aseel Al-Rusabi (Gouda, Netherlands).
+[MIT](LICENSE) © 2026 Aseel Al-Rusabi.
 Free for everyone — including the people who need it most.

@@ -90,7 +90,7 @@ ar:{
  abPrivacyT:"الخصوصية بالتصميم", abPrivacy:"كل التحليل يعمل داخل متصفحك. لا خوادم، لا حسابات، لا ملفات تعريف ارتباط، لا متعقّبات، ولا مكتبات خارجية. يمكنك حفظ الصفحة واستخدامها دون اتصال. ما تلصقه هنا — كلمات مرور، سجلات، أسرار — لا يغادر جهازك أبداً.",
  abStdT:"المعايير والمراجع", abStd:"تستند الإرشادات إلى ممارسات معروفة من OWASP وMITRE ATT&CK وNIST CSF 2.0 وCIS Controls v8 وRFC 9116.",
  abAccT:"إمكانية الوصول", abAcc:"واجهة بثلاث لغات (العربية مع RTL كامل، الإنجليزية، الهولندية)، تنقّل بلوحة المفاتيح، أدوار تبويبات لقارئات الشاشة، تباين ألوان عالٍ، ورابط تخطٍّ إلى المحتوى.",
- abLicT:"الترخيص وإخلاء المسؤولية", abLic:"مشروع مفتوح المصدر برخصة MIT، من تطوير Aseel Al-Rusabi (Gouda, Netherlands). النتائج إرشادية تعليمية وليست بديلاً عن تدقيق أمني احترافي. المساعد محلي قائم على قواعد معرفية مدمجة، ويقدّم إرشادات دفاعية فقط.",
+ abLicT:"الترخيص وإخلاء المسؤولية", abLic:"مشروع مفتوح المصدر برخصة MIT، من تطوير Aseel Al-Rusabi. النتائج إرشادية تعليمية وليست بديلاً عن تدقيق أمني احترافي. المساعد محلي قائم على قواعد معرفية مدمجة، ويقدّم إرشادات دفاعية فقط.",
  exportEmpty:"شغّل أداة واحدة على الأقل أولاً، ثم صدّر النتائج.", exportDone:"تم تنزيل ملف التصدير ✓"
 },
 en:{
@@ -168,7 +168,7 @@ en:{
  abPrivacyT:"Privacy by design", abPrivacy:"All analysis runs inside your browser. No servers, no accounts, no cookies, no trackers, no third-party libraries. You can save this page and use it offline. Whatever you paste here — passwords, logs, secrets — never leaves your device.",
  abStdT:"Standards & references", abStd:"Guidance follows established practice from OWASP, MITRE ATT&CK, NIST CSF 2.0, CIS Controls v8, and RFC 9116.",
  abAccT:"Accessibility", abAcc:"Three languages (Arabic with full RTL, English, Dutch), keyboard navigation, tab roles for screen readers, high-contrast colors, and a skip-to-content link.",
- abLicT:"License & disclaimer", abLic:"Open source under the MIT license, by Aseel Al-Rusabi (Gouda, Netherlands). Results are educational guidance, not a substitute for a professional security audit. The assistant is a local rule-based knowledge base and gives defensive guidance only.",
+ abLicT:"License & disclaimer", abLic:"Open source under the MIT license, by Aseel Al-Rusabi. Results are educational guidance, not a substitute for a professional security audit. The assistant is a local rule-based knowledge base and gives defensive guidance only.",
  exportEmpty:"Run at least one tool first, then export the results.", exportDone:"Export file downloaded ✓"
 },
 nl:{
@@ -246,7 +246,7 @@ nl:{
  abPrivacyT:"Privacy by design", abPrivacy:"Alle analyse draait in je browser. Geen servers, geen accounts, geen cookies, geen trackers, geen externe bibliotheken. Je kunt deze pagina opslaan en offline gebruiken. Wat je hier plakt — wachtwoorden, logs, secrets — verlaat je apparaat nooit.",
  abStdT:"Standaarden & referenties", abStd:"Het advies volgt gevestigde praktijk van OWASP, MITRE ATT&CK, NIST CSF 2.0, CIS Controls v8 en RFC 9116.",
  abAccT:"Toegankelijkheid", abAcc:"Drie talen (Arabisch met volledige RTL, Engels, Nederlands), toetsenbordnavigatie, tab-rollen voor schermlezers, hoog contrast en een skip-to-content-link.",
- abLicT:"Licentie & disclaimer", abLic:"Open source onder de MIT-licentie, door Aseel Al-Rusabi (Gouda, Nederland). Resultaten zijn educatief advies, geen vervanging voor een professionele security-audit. De assistent is een lokale regelgebaseerde kennisbank en geeft alleen defensief advies.",
+ abLicT:"Licentie & disclaimer", abLic:"Open source onder de MIT-licentie, door Aseel Al-Rusabi. Resultaten zijn educatief advies, geen vervanging voor een professionele security-audit. De assistent is een lokale regelgebaseerde kennisbank en geeft alleen defensief advies.",
  exportEmpty:"Voer eerst minstens één tool uit en exporteer daarna de resultaten.", exportDone:"Exportbestand gedownload ✓"
 }};
 function T(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
